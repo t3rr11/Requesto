@@ -22,6 +22,10 @@ on:
 jobs:
   publish-cli:
     runs-on: ubuntu-latest
+    permissions:
+      # Trusted Publishing (OIDC)
+      id-token: write
+      contents: read
     steps:
       - uses: actions/checkout@v7
 
@@ -68,5 +72,3 @@ jobs:
 
       - name: Publish @requesto/cli
         run: npm publish --workspace @requesto/cli
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
