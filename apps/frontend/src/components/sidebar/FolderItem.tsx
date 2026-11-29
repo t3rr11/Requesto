@@ -4,13 +4,14 @@ import {
   ChevronDown,
   Folder as FolderIcon,
   FolderPlus,
+  FilePlus2,
   FileText,
   Trash2,
   Download,
   Copy,
   Play,
 } from 'lucide-react';
-import { useDroppable } from '@dnd-kit/core';
+import { useDroppable, useDraggable } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import type { Folder, Collection, SavedRequest } from '../../store/collections/types';
 import { useCollectionsStore } from '../../store/collections/store';
@@ -22,7 +23,6 @@ import { ContextMenu } from '../ContextMenu';
 import { ConfirmDialog } from '../ConfirmDialog';
 import { CollectionRunnerDialog } from '../CollectionRunnerDialog';
 import { useItemContextMenu } from '../../hooks/useItemContextMenu';
-import { useItemDragDrop } from '../../hooks/useItemDragDrop';
 import { useItemActions } from '../../hooks/useItemActions';
 
 interface FolderItemProps {
@@ -32,6 +32,7 @@ interface FolderItemProps {
   onRenameRequest: (request: SavedRequest) => void;
   onRenameFolder: (collectionId: string, folderId: string, folderName: string) => void;
   onCreateFolder: (collectionId: string, parentId?: string) => void;
+  onCreateRequest: (collectionId: string, folderId?: string) => void;
 }
 
 export function FolderItem({
@@ -41,8 +42,9 @@ export function FolderItem({
   onRenameRequest,
   onRenameFolder,
   onCreateFolder,
-}: FolderItemProps) {
-  const { moveFolder, exportRequest, exportFolder } = useCollectionsStore();
+  onCreateRequest,
+}: Readonly<FolderItemProps>) {
+  const { exportRequest, exportFolder } = useCollectionsStore();
   const { showAlert } = useAlertStore();
   const { expandedFolders, toggleFolder, selectedRequestIds, toggleRequestSelection, clearSelection } = useUIStore();
 
@@ -63,21 +65,17 @@ export function FolderItem({
     confirmDialog,
   } = useItemActions();
 
-  const {
-    isDragOver,
-    handleDragOver,
-    handleDragLeave,
-    handleDrop,
-    createFolderDragHandlers,
-  } = useItemDragDrop({
-    onDropFolder: async (collectionId, folderId) => {
-      if (folderId !== folder.id) {
-        await moveFolder(collectionId, folderId, collection.id, folder.id);
-      }
-    },
+  const { setNodeRef: setFolderDropRef, isOver: isRequestDragOver } = useDroppable({
+    id: folder.id,
+    data: { type: 'folder', collectionId: collection.id, folderId: folder.id },
   });
 
-  const { setNodeRef: setFolderDropRef, isOver: isRequestDragOver } = useDroppable({
+  const {
+    attributes: dragAttributes,
+    listeners: dragListeners,
+    setNodeRef: setFolderDragRef,
+    isDragging: isFolderDragging,
+  } = useDraggable({
     id: folder.id,
     data: { type: 'folder', collectionId: collection.id, folderId: folder.id },
   });
@@ -96,8 +94,9 @@ export function FolderItem({
     const targets = isMulti
       ? [...selectedRequestIds].map(id => allRequests.find(r => r.id === id)).filter((r): r is SavedRequest => r !== undefined)
       : [requestContextMenu.request];
+    const requestNoun = targets.length > 1 ? `${targets.length} Requests` : 'Request';
     confirmDialog.open({
-      title: `Delete ${targets.length > 1 ? `${targets.length} Requests` : 'Request'}`,
+      title: `Delete ${requestNoun}`,
       message:
         targets.length > 1
           ? `Are you sure you want to delete these ${targets.length} requests? This action cannot be undone.`
@@ -118,6 +117,12 @@ export function FolderItem({
   const handleNewSubfolderFromContext = () => {
     if (!folderContextMenu) return;
     onCreateFolder(folderContextMenu.collectionId, folderContextMenu.folderId);
+    closeFolderContextMenu();
+  };
+
+  const handleNewRequestFromContext = () => {
+    if (!folderContextMenu) return;
+    onCreateRequest(folderContextMenu.collectionId, folderContextMenu.folderId);
     closeFolderContextMenu();
   };
 
@@ -232,18 +237,20 @@ export function FolderItem({
     <div>
       <div
         data-folder-item
-        ref={setFolderDropRef}
+        ref={node => {
+          setFolderDropRef(node);
+          setFolderDragRef(node);
+        }}
         className={`pl-3 pr-3 py-1.5 cursor-pointer flex items-center justify-between group transition-colors ${
-          isDragOver || isRequestDragOver
+          isRequestDragOver
             ? 'bg-blue-50 dark:bg-blue-900/30 border-l-2 border-blue-500'
             : 'hover:bg-gray-50 dark:hover:bg-gray-800/60'
         }`}
+        style={{ opacity: isFolderDragging ? 0.4 : 1 }}
         onClick={() => toggleFolder(folder.id)}
         onContextMenu={e => openFolderContextMenu(e, collection.id, folder.id, folder.name)}
-        {...createFolderDragHandlers(folder.id, collection.id)}
-        onDragOver={handleDragOver}
-        onDragLeave={handleDragLeave}
-        onDrop={handleDrop}
+        {...dragAttributes}
+        {...dragListeners}
       >
         <div className="flex items-center gap-1.5 flex-1 min-w-0">
           {isExpanded ? (
@@ -290,6 +297,7 @@ export function FolderItem({
               onRenameRequest={onRenameRequest}
               onRenameFolder={onRenameFolder}
               onCreateFolder={onCreateFolder}
+              onCreateRequest={onCreateRequest}
             />
           ))}
 
@@ -350,6 +358,7 @@ export function FolderItem({
           position={{ x: folderContextMenu.x, y: folderContextMenu.y }}
           items={[
             { label: 'Run Folder', icon: <Play className="w-4 h-4" />, onClick: handleRunFolder },
+            { label: 'New Request', icon: <FilePlus2 className="w-4 h-4" />, onClick: handleNewRequestFromContext },
             { label: 'New Subfolder', icon: <FolderPlus className="w-4 h-4" />, onClick: handleNewSubfolderFromContext },
             { label: 'Rename', icon: <FolderIcon className="w-4 h-4" />, onClick: handleRenameFolderFromContext },
             { label: 'Export', icon: <Download className="w-4 h-4" />, onClick: handleExportFolder },

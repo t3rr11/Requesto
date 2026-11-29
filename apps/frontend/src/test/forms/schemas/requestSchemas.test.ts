@@ -1,107 +1,65 @@
 import { describe, it, expect } from 'vitest';
-import { newRequestSchema, saveRequestSchema } from '../../../forms/schemas/requestSchemas';
-
-describe('newRequestSchema', () => {
-  it('accepts valid data', () => {
-    const result = newRequestSchema.safeParse({
-      name: 'Get Users',
-      method: 'GET',
-      collectionId: 'col-1',
-    });
-    expect(result.success).toBe(true);
-  });
-
-  it('accepts valid data with folderId', () => {
-    const result = newRequestSchema.safeParse({
-      name: 'Create User',
-      method: 'POST',
-      collectionId: 'col-1',
-      folderId: 'folder-1',
-    });
-    expect(result.success).toBe(true);
-    if (result.success) {
-      expect(result.data.folderId).toBe('folder-1');
-    }
-  });
-
-  it('rejects empty name', () => {
-    const result = newRequestSchema.safeParse({
-      name: '',
-      method: 'GET',
-      collectionId: 'col-1',
-    });
-    expect(result.success).toBe(false);
-    if (!result.success) {
-      expect(result.error.issues[0].message).toBe('Request name is required');
-    }
-  });
-
-  it('rejects invalid HTTP method', () => {
-    const result = newRequestSchema.safeParse({
-      name: 'Test',
-      method: 'INVALID',
-      collectionId: 'col-1',
-    });
-    expect(result.success).toBe(false);
-  });
-
-  it('rejects empty collectionId', () => {
-    const result = newRequestSchema.safeParse({
-      name: 'Test',
-      method: 'GET',
-      collectionId: '',
-    });
-    expect(result.success).toBe(false);
-    if (!result.success) {
-      expect(result.error.issues[0].message).toBe('Please select a collection');
-    }
-  });
-
-  it('accepts all valid HTTP methods', () => {
-    const methods = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'] as const;
-    for (const method of methods) {
-      const result = newRequestSchema.safeParse({
-        name: 'Test',
-        method,
-        collectionId: 'col-1',
-      });
-      expect(result.success).toBe(true);
-    }
-  });
-});
+import { saveRequestSchema } from '../../../forms/schemas/requestSchemas';
 
 describe('saveRequestSchema', () => {
   it('accepts valid data', () => {
     const result = saveRequestSchema.safeParse({
       name: 'GET /users',
-      collectionId: 'col-1',
+      locationId: 'collection:col-1',
     });
     expect(result.success).toBe(true);
+  });
+
+  it('accepts a folder location', () => {
+    const result = saveRequestSchema.safeParse({
+      name: 'GET /users',
+      locationId: 'folder:folder-1',
+    });
+    expect(result.success).toBe(true);
+  });
+
+  it('accepts create-mode fields (request type and method)', () => {
+    const result = saveRequestSchema.safeParse({
+      name: 'Create User',
+      locationId: 'collection:col-1',
+      requestType: 'http',
+      method: 'POST',
+    });
+    expect(result.success).toBe(true);
+  });
+
+  it('rejects invalid HTTP method', () => {
+    const result = saveRequestSchema.safeParse({
+      name: 'Test',
+      locationId: 'collection:col-1',
+      method: 'INVALID',
+    });
+    expect(result.success).toBe(false);
   });
 
   it('rejects empty name', () => {
     const result = saveRequestSchema.safeParse({
       name: '',
-      collectionId: 'col-1',
+      locationId: 'collection:col-1',
     });
     expect(result.success).toBe(false);
   });
 
-  it('rejects empty collectionId', () => {
+  it('rejects empty locationId', () => {
     const result = saveRequestSchema.safeParse({
       name: 'Test',
-      collectionId: '',
+      locationId: '',
     });
     expect(result.success).toBe(false);
     if (!result.success) {
-      expect(result.error.issues[0].message).toBe('Please select a collection');
+      expect(result.error.issues[0].message).toBe('Please select a location');
     }
   });
 
   it('trims name whitespace', () => {
     const result = saveRequestSchema.safeParse({
       name: '  GET /users  ',
-      collectionId: 'col-1',
+      locationId: 'collection:col-1',
     });
     expect(result.success).toBe(true);
     if (result.success) {
