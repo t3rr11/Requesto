@@ -70,4 +70,10 @@ contextBridge.exposeInMainWorld('electronAPI', {
     ipcRenderer.on('window:blur', listener);
     return () => ipcRenderer.removeListener('window:blur', listener);
   },
+
+  onZoomChanged: (callback: (percent: number) => void) => {
+    const listener = (_: Electron.IpcRendererEvent, percent: number) => callback(percent);
+    ipcRenderer.on('zoom:changed', listener);
+    return () => ipcRenderer.removeListener('zoom:changed', listener);
+  },
 });

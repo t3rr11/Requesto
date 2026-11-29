@@ -17,12 +17,14 @@ describe('HelpContent', () => {
   it('displays common shortcuts', () => {
     render(<HelpContent onClose={mockOnClose} />);
     expect(screen.getByText(/Save request/)).toBeInTheDocument();
-    expect(screen.getByText(/Close modal/)).toBeInTheDocument();
+    expect(screen.getByText(/Reload app/)).toBeInTheDocument();
   });
 
-  it('displays environment variables section', () => {
+  it('displays zoom and reload shortcuts', () => {
     render(<HelpContent onClose={mockOnClose} />);
-    expect(screen.getByText('Environment Variables')).toBeInTheDocument();
+    expect(screen.getByText(/Reload app/)).toBeInTheDocument();
+    expect(screen.getByText(/Zoom in/)).toBeInTheDocument();
+    expect(screen.getByText(/Zoom out/)).toBeInTheDocument();
   });
 
   it('calls onClose when Got it! button is clicked', () => {
