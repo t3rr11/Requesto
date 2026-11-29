@@ -1,6 +1,6 @@
 {
   "name": "requesto-backend",
-  "version": "1.18.0",
+  "version": "1.18.1",
   "description": "Backend API proxy for Requesto",
   "main": "dist/server.js",
   "exports": {
