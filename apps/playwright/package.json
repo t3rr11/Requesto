@@ -1,6 +1,6 @@
 {
   "name": "requesto-playwright",
-  "version": "1.17.0",
+  "version": "1.18.0",
   "private": true,
   "description": "Playwright E2E tests for Requesto",
   "scripts": {
@@ -12,6 +12,6 @@
     "screenshots:docs": "playwright test docs-screenshots --config playwright.docs.config.ts"
   },
   "devDependencies": {
-    "@playwright/test": "^1.63.0"
+    "@playwright/test": "^1.65.1"
   }
 }
