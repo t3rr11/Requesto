@@ -5,7 +5,12 @@
   "type": "module",
   "main": "dist/index.mjs",
   "bin": {
-    "requesto": "./dist/index.mjs"
+    "requesto": "dist/index.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/t3rr11/Requesto.git",
+    "directory": "apps/cli"
   },
   "files": [
     "dist"
