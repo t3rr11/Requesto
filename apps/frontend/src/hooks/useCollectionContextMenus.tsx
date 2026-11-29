@@ -3,6 +3,7 @@ import {
   BookOpen,
   Copy,
   Download,
+  FilePlus,
   FileText,
   FolderPlus,
   Play,
@@ -25,6 +26,7 @@ interface UseCollectionContextMenusOptions {
   onRenameRequest: (request: SavedRequest) => void;
   onRenameCollection: (collectionId: string, collectionName: string) => void;
   onCreateFolder: (collectionId: string) => void;
+  onCreateRequest: (collectionId: string, folderId?: string) => void;
   onOpenDocs: (collectionId: string) => void;
 }
 
@@ -34,7 +36,7 @@ interface UseCollectionContextMenusOptions {
  * state that the OpenAPI context entries drive.
  */
 export function useCollectionContextMenus(options: UseCollectionContextMenusOptions) {
-  const { collection, confirmDialog, onRenameRequest, onRenameCollection, onCreateFolder, onOpenDocs } = options;
+  const { collection, confirmDialog, onRenameRequest, onRenameCollection, onCreateFolder, onCreateRequest, onOpenDocs } = options;
   const { exportCollection, exportRequest, syncPreview, syncApply, unlinkSpec } = useCollectionsStore();
   const { showAlert } = useAlertStore();
   const { selectedRequestIds } = useUIStore();
@@ -68,8 +70,9 @@ export function useCollectionContextMenus(options: UseCollectionContextMenusOpti
     const targets = isMulti
       ? [...selectedRequestIds].map(id => allRequests.find(r => r.id === id)).filter((r): r is SavedRequest => r !== undefined)
       : [requestContextMenu.request];
+    const requestNoun = targets.length > 1 ? `${targets.length} Requests` : 'Request';
     confirmDialog.open({
-      title: `Delete ${targets.length > 1 ? `${targets.length} Requests` : 'Request'}`,
+      title: `Delete ${requestNoun}`,
       message:
         targets.length > 1
           ? `Are you sure you want to delete these ${targets.length} requests? This action cannot be undone.`
@@ -122,6 +125,12 @@ export function useCollectionContextMenus(options: UseCollectionContextMenusOpti
   const handleNewFolderFromContext = () => {
     if (!collectionContextMenu) return;
     onCreateFolder(collectionContextMenu.collectionId);
+    closeCollectionContextMenu();
+  };
+
+  const handleNewRequestFromContext = () => {
+    if (!collectionContextMenu) return;
+    onCreateRequest(collectionContextMenu.collectionId);
     closeCollectionContextMenu();
   };
 
@@ -256,12 +265,13 @@ export function useCollectionContextMenus(options: UseCollectionContextMenusOpti
             { label: 'View Documentation', icon: <BookOpen className="w-4 h-4" />, onClick: handleViewDocsFromContext },
             { label: 'Variables', icon: <Variable className="w-4 h-4" />, onClick: handleVariablesFromContext },
             ...(collection.isSystem ? [] : [
+              { label: 'New Request', icon: <FilePlus className="w-4 h-4" />, onClick: handleNewRequestFromContext },
               { label: 'New Folder', icon: <FolderPlus className="w-4 h-4" />, onClick: handleNewFolderFromContext },
               { label: 'Rename', icon: <FileText className="w-4 h-4" />, onClick: handleRenameCollectionFromContext },
               { label: 'Duplicate', icon: <Copy className="w-4 h-4" />, onClick: () => void handleDuplicateCollection() },
             ]),
             { label: 'Export', icon: <Download className="w-4 h-4" />, onClick: () => void handleExportCollection() },
-            ...(!!collection.openApiSpec ? [
+            ...(collection.openApiSpec ? [
               { label: 'Sync from Spec', icon: <RefreshCw className="w-4 h-4" />, onClick: () => void handleSyncFromSpec() },
               { label: 'Unlink Spec', icon: <Unlink className="w-4 h-4" />, onClick: () => void handleUnlinkSpec() },
             ] : []),

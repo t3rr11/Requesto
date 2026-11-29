@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { MemoryRouter } from 'react-router';
+import { MemoryRouter, useLocation } from 'react-router';
 import { Header } from '../../components/Header';
 
 const mockToggleSidebar = vi.fn();
@@ -42,6 +42,12 @@ vi.mock('../../store/environments/store', () => ({
   }),
 }));
 
+// Renders the current pathname so navigation assertions can be made
+function LocationProbe() {
+  const location = useLocation();
+  return <span data-testid="location-probe">{location.pathname}</span>;
+}
+
 describe('Header', () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -51,12 +57,37 @@ describe('Header', () => {
     render(
       <MemoryRouter initialEntries={[path]}>
         <Header />
+        <LocationProbe />
       </MemoryRouter>,
     );
 
   it('renders app name', () => {
     renderHeader();
     expect(screen.getByText('Requesto')).toBeInTheDocument();
+  });
+
+  it('navigates to mock server when Mock Server is clicked from collections view', () => {
+    renderHeader('/');
+    fireEvent.click(screen.getByRole('button', { name: 'Mock Server' }));
+    expect(screen.getByTestId('location-probe')).toHaveTextContent('/mock');
+  });
+
+  it('navigates to collections when Collections is clicked from mock server view', () => {
+    renderHeader('/mock');
+    fireEvent.click(screen.getByRole('button', { name: 'Collections' }));
+    expect(screen.getByTestId('location-probe')).toHaveTextContent('/');
+  });
+
+  it('stays on collections view when Collections is clicked while already selected', () => {
+    renderHeader('/');
+    fireEvent.click(screen.getByRole('button', { name: 'Collections' }));
+    expect(screen.getByTestId('location-probe')).toHaveTextContent('/');
+  });
+
+  it('stays on mock server view when Mock Server is clicked while already selected', () => {
+    renderHeader('/mock');
+    fireEvent.click(screen.getByRole('button', { name: 'Mock Server' }));
+    expect(screen.getByTestId('location-probe')).toHaveTextContent('/mock');
   });
 
   it('toggles sidebar on button click', () => {
@@ -90,15 +121,6 @@ describe('Header', () => {
     const helpBtn = screen.getByTitle('Help');
     fireEvent.click(helpBtn);
     expect(screen.getByText('Keyboard Shortcuts')).toBeInTheDocument();
-  });
-
-  it('renders docs link next to help button', () => {
-    renderHeader();
-    const docsLink = screen.getByTitle('Documentation');
-    expect(docsLink).toHaveAttribute('href', 'https://requesto.com.au/search');
-    expect(docsLink).toHaveAttribute('target', '_blank');
-    expect(docsLink).toHaveAttribute('rel', 'noopener noreferrer');
-    expect(docsLink).toHaveTextContent('Docs');
   });
 
   it('opens settings dialog on the general tab', () => {

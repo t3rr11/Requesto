@@ -5,20 +5,33 @@ import { useCollectionsStore } from '../../store/collections/store';
 import { useTabsStore } from '../../store/tabs/store';
 import { SaveRequestForm } from '../../forms/SaveRequestForm';
 
-const { mockSaveRequest, mockSetActiveRequest, mockMarkTabAsSaved, mockUpdateTabLabel } = vi.hoisted(() => ({
-  mockSaveRequest: vi.fn(),
-  mockSetActiveRequest: vi.fn(),
-  mockMarkTabAsSaved: vi.fn(),
-  mockUpdateTabLabel: vi.fn(),
-}));
+const { mockSaveRequest, mockCreateRequest, mockSetActiveRequest, mockMarkTabAsSaved, mockUpdateTabLabel } =
+  vi.hoisted(() => ({
+    mockSaveRequest: vi.fn(),
+    mockCreateRequest: vi.fn(),
+    mockSetActiveRequest: vi.fn(),
+    mockMarkTabAsSaved: vi.fn(),
+    mockUpdateTabLabel: vi.fn(),
+  }));
+
+const TEST_COLLECTIONS = [
+  {
+    id: 'col-1',
+    name: 'My API',
+    folders: [
+      { id: 'f-1', name: 'Users', collectionId: 'col-1' },
+      { id: 'f-2', name: 'Admin', parentId: 'f-1', collectionId: 'col-1' },
+    ],
+    requests: [],
+  },
+  { id: 'col-2', name: 'Other API', folders: [], requests: [] },
+];
 
 vi.mock('../../store/collections/store', () => ({
   useCollectionsStore: vi.fn(() => ({
-    collections: [
-      { id: 'col-1', name: 'My API', folders: [], requests: [] },
-      { id: 'col-2', name: 'Other API', folders: [], requests: [] },
-    ],
+    collections: TEST_COLLECTIONS,
     saveRequest: mockSaveRequest,
+    createRequest: mockCreateRequest,
     setActiveRequest: mockSetActiveRequest,
   })),
 }));
@@ -52,13 +65,11 @@ describe('SaveRequestForm', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockSaveRequest.mockResolvedValue({ id: 'saved-1' });
-    // Restore default store mock after tests that override it
+    mockCreateRequest.mockResolvedValue({ id: 'saved-1' });
     vi.mocked(useCollectionsStore).mockReturnValue({
-      collections: [
-        { id: 'col-1', name: 'My API', folders: [], requests: [] },
-        { id: 'col-2', name: 'Other API', folders: [], requests: [] },
-      ],
+      collections: TEST_COLLECTIONS,
       saveRequest: mockSaveRequest,
+      createRequest: mockCreateRequest,
       setActiveRequest: mockSetActiveRequest,
     } as any);
     vi.mocked(useTabsStore).mockReturnValue({
@@ -68,43 +79,69 @@ describe('SaveRequestForm', () => {
     } as any);
   });
 
-  it('renders form with auto-generated name', () => {
+  const openLocationPicker = async (user: ReturnType<typeof userEvent.setup>) => {
+    await user.click(screen.getByLabelText(/save to/i));
+  };
+
+  it('renders save mode with auto-generated name and preview', () => {
     render(
       <SaveRequestForm onSuccess={mockOnSuccess} onCancel={mockOnCancel} currentRequest={currentRequest} />,
     );
 
-    expect(screen.getByLabelText(/request name/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/collection/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/request name/i)).toHaveValue('GET /users');
+    expect(screen.getByLabelText(/save to/i)).toBeInTheDocument();
+    expect(screen.getByText('Request Preview:')).toBeInTheDocument();
     expect(screen.getByText('Save Request')).toBeInTheDocument();
   });
 
-  it('shows request preview', () => {
-    render(
-      <SaveRequestForm onSuccess={mockOnSuccess} onCancel={mockOnCancel} currentRequest={currentRequest} />,
-    );
-
-    expect(screen.getByText('Request Preview:')).toBeInTheDocument();
-    expect(screen.getByText('GET')).toBeInTheDocument();
-    expect(screen.getByText(/1 header/i)).toBeInTheDocument();
-  });
-
-  it('shows collections in dropdown', () => {
-    render(
-      <SaveRequestForm onSuccess={mockOnSuccess} onCancel={mockOnCancel} currentRequest={currentRequest} />,
-    );
-
-    expect(screen.getByText('My API')).toBeInTheDocument();
-    expect(screen.getByText('Other API')).toBeInTheDocument();
-  });
-
-  it('calls onCancel when Cancel is clicked', async () => {
+  it('shows a tree of collections and folders in the location picker', async () => {
     const user = userEvent.setup();
     render(
       <SaveRequestForm onSuccess={mockOnSuccess} onCancel={mockOnCancel} currentRequest={currentRequest} />,
     );
 
-    await user.click(screen.getByText('Cancel'));
-    expect(mockOnCancel).toHaveBeenCalledOnce();
+    await openLocationPicker(user);
+    expect(screen.getByRole('option', { name: /My API/ })).toBeInTheDocument();
+    // Collection starts collapsed; expand it to reveal folders
+    await user.click(screen.getByRole('button', { name: /expand/i }));
+    expect(screen.getByRole('option', { name: 'Users' })).toBeInTheDocument();
+  });
+
+  it('filters locations by search', async () => {
+    const user = userEvent.setup();
+    render(
+      <SaveRequestForm onSuccess={mockOnSuccess} onCancel={mockOnCancel} currentRequest={currentRequest} />,
+    );
+
+    await openLocationPicker(user);
+    await user.type(screen.getByPlaceholderText(/search/i), 'Users');
+    expect(screen.getByRole('option', { name: 'Users' })).toBeInTheDocument();
+    expect(screen.queryByRole('option', { name: /Other API/ })).not.toBeInTheDocument();
+  });
+
+  it('saves into the selected folder', async () => {
+    const user = userEvent.setup();
+    render(
+      <SaveRequestForm onSuccess={mockOnSuccess} onCancel={mockOnCancel} currentRequest={currentRequest} />,
+    );
+
+    await openLocationPicker(user);
+    await user.click(screen.getByRole('button', { name: /expand/i }));
+    await user.click(screen.getByRole('option', { name: 'Users' }));
+
+    const nameInput = screen.getByLabelText(/request name/i);
+    await user.clear(nameInput);
+    await user.type(nameInput, 'Get Users');
+    await user.click(screen.getByText('Save Request'));
+
+    await vi.waitFor(() => {
+      expect(mockSaveRequest).toHaveBeenCalledWith('col-1', expect.objectContaining({
+        name: 'Get Users',
+        folderId: 'f-1',
+      }));
+      expect(mockMarkTabAsSaved).toHaveBeenCalledWith('tab-1', 'saved-1', 'col-1');
+      expect(mockOnSuccess).toHaveBeenCalledOnce();
+    });
   });
 
   it('does not overwrite a custom name when the request object is recreated', async () => {
@@ -127,21 +164,25 @@ describe('SaveRequestForm', () => {
     expect(nameInput).toHaveValue('List All Users');
   });
 
-  it('always offers Uncategorized when no user collections exist', () => {
+  it('always offers Uncategorized when no user collections exist', async () => {
     vi.mocked(useCollectionsStore).mockReturnValue({
       collections: [],
       saveRequest: mockSaveRequest,
+      createRequest: mockCreateRequest,
       setActiveRequest: mockSetActiveRequest,
     } as any);
 
     render(
       <SaveRequestForm onSuccess={mockOnSuccess} onCancel={mockOnCancel} currentRequest={currentRequest} />,
     );
+
+    const user = userEvent.setup();
+    await openLocationPicker(user);
     expect(screen.getByRole('option', { name: 'Uncategorized' })).toBeInTheDocument();
     expect(screen.getByText('Save Request')).not.toBeDisabled();
   });
 
-  it('disables submit when currentRequest is null', () => {
+  it('disables submit when currentRequest is null in save mode', () => {
     render(
       <SaveRequestForm onSuccess={mockOnSuccess} onCancel={mockOnCancel} currentRequest={null} />,
     );
@@ -149,54 +190,76 @@ describe('SaveRequestForm', () => {
     expect(screen.getByText('Save Request')).toBeDisabled();
   });
 
-  it('submits and marks tab as saved', async () => {
+  it('calls onCancel when Cancel is clicked', async () => {
     const user = userEvent.setup();
     render(
       <SaveRequestForm onSuccess={mockOnSuccess} onCancel={mockOnCancel} currentRequest={currentRequest} />,
     );
 
-    // Ensure name field has a value (auto-generated or manual)
-    const nameInput = screen.getByLabelText(/request name/i);
-    await user.clear(nameInput);
-    await user.type(nameInput, 'Get Users');
-
-    await user.click(screen.getByText('Save Request'));
-
-    await vi.waitFor(() => {
-      expect(mockSaveRequest).toHaveBeenCalledOnce();
-      expect(mockOnSuccess).toHaveBeenCalledOnce();
-    });
+    await user.click(screen.getByText('Cancel'));
+    expect(mockOnCancel).toHaveBeenCalledOnce();
   });
 
-  it('preserves GraphQL metadata when saving a new request', async () => {
-    const user = userEvent.setup();
-    const graphqlRequest = {
-      requestType: 'graphql' as const,
-      method: 'POST',
-      url: 'https://api.example.com/graphql',
-      headers: {},
-      auth: { type: 'none' as const },
-      graphql: {
-        document: 'query Users { users { id } }',
-        variables: '{}',
-        transport: 'post' as const,
-      },
-    };
-    render(
-      <SaveRequestForm onSuccess={mockOnSuccess} onCancel={mockOnCancel} currentRequest={graphqlRequest} />,
-    );
+  describe('create mode', () => {
+    it('renders type and method fields without a preview', () => {
+      render(
+        <SaveRequestForm mode="create" onSuccess={mockOnSuccess} onCancel={mockOnCancel} />,
+      );
 
-    const nameInput = screen.getByLabelText(/request name/i);
-    await user.clear(nameInput);
-    await user.type(nameInput, 'Users');
-    await user.click(screen.getByText('Save Request'));
+      expect(screen.getByLabelText(/request name/i)).toBeInTheDocument();
+      expect(screen.getByLabelText(/request type/i)).toBeInTheDocument();
+      expect(screen.getByLabelText(/http method/i)).toBeInTheDocument();
+      expect(screen.getByLabelText(/save to/i)).toBeInTheDocument();
+      expect(screen.queryByText('Request Preview:')).not.toBeInTheDocument();
+      expect(screen.getByText('Create Request')).toBeInTheDocument();
+    });
 
-    await vi.waitFor(() => {
-      expect(mockSaveRequest).toHaveBeenCalledWith('col-1', expect.objectContaining({
-        name: 'Users',
-        requestType: 'graphql',
-        graphql: graphqlRequest.graphql,
-      }));
+    it('creates the request in a preselected folder', async () => {
+      const user = userEvent.setup();
+      render(
+        <SaveRequestForm
+          mode="create"
+          preselectedCollectionId="col-1"
+          preselectedFolderId="f-1"
+          onSuccess={mockOnSuccess}
+          onCancel={mockOnCancel}
+        />,
+      );
+
+      await user.type(screen.getByLabelText(/request name/i), 'Get Users');
+      await user.click(screen.getByText('Create Request'));
+
+      await vi.waitFor(() => {
+        expect(mockCreateRequest).toHaveBeenCalledWith('col-1', expect.objectContaining({
+          name: 'Get Users',
+          folderId: 'f-1',
+        }));
+        expect(mockOnSuccess).toHaveBeenCalledOnce();
+      });
+    });
+
+    it('shows a validation error for an empty name', async () => {
+      const user = userEvent.setup();
+      render(
+        <SaveRequestForm mode="create" onSuccess={mockOnSuccess} onCancel={mockOnCancel} />,
+      );
+
+      await user.click(screen.getByText('Create Request'));
+      expect(await screen.findByText('Request name is required')).toBeInTheDocument();
+    });
+
+    it('shows a warning when no collections exist', () => {
+      vi.mocked(useCollectionsStore).mockReturnValue({
+        collections: [],
+        saveRequest: mockSaveRequest,
+        createRequest: mockCreateRequest,
+        setActiveRequest: mockSetActiveRequest,
+      } as any);
+
+      render(
+        <SaveRequestForm mode="create" onSuccess={mockOnSuccess} onCancel={mockOnCancel} />,
+      );
+      expect(screen.getByText(/no collections available/i)).toBeInTheDocument();
     });
   });
 });

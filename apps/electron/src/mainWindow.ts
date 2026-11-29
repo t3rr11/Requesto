@@ -71,6 +71,14 @@ export function createWindow(): void {
     state.mainWindow?.webContents.send('window:blur');
   });
 
+  state.mainWindow.webContents.on('zoom-changed', () => {
+    setTimeout(() => {
+      const webContents = state.mainWindow?.webContents;
+      if (!webContents) return;
+      webContents.send('zoom:changed', Math.round(webContents.getZoomFactor() * 100));
+    }, 50);
+  });
+
   state.mainWindow.on('focus', () => {
     state.mainWindow?.webContents.send('window:focus');
     maybeCheckForUpdatesOnFocus();

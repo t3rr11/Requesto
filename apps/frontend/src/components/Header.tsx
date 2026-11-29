@@ -22,12 +22,9 @@ import {
   PanelLeftClose,
   ArrowDownToLine,
   Settings as SettingsIcon,
-  BookOpen,
   Server,
   FolderOpen,
 } from 'lucide-react';
-
-const DOCS_URL = 'https://requesto.com.au/search';
 
 export function Header() {
   const { isSidebarOpen, toggleSidebar, panelLayout, togglePanelLayout } = useUIStore();
@@ -83,20 +80,20 @@ export function Header() {
 
         <div className="flex gap-2">
           <Button
-            onClick={() => navigate(mockViewOpen ? '/' : '/mock')}
+            onClick={() => navigate('/')}
             variant="ghost"
             size="sm"
-            title={mockViewOpen ? 'Back to Collections' : 'Mock Server'}
+            title={mockViewOpen ? 'Back to Collections' : 'Collections'}
             className={`flex items-center gap-1.5 text-white hover:bg-blue-500! dark:hover:bg-gray-700! hover:text-white! px-3 ${!mockViewOpen ? 'bg-blue-500! dark:bg-gray-700!' : ''}`}
           >
             <FolderOpen className="w-4 h-4 shrink-0" />
             <span className="text-sm font-medium">Collections</span>
           </Button>
           <Button
-            onClick={() => navigate(mockViewOpen ? '/' : '/mock')}
+            onClick={() => navigate('/mock')}
             variant="ghost"
             size="sm"
-            title={mockViewOpen ? 'Back to Collections' : 'Mock Server'}
+            title={mockViewOpen ? 'Mock Server' : 'Go to Mock Server'}
             className={`flex items-center gap-1.5 text-white hover:bg-blue-500! dark:hover:bg-gray-700! hover:text-white! px-3 ${mockViewOpen ? 'bg-blue-500! dark:bg-gray-700!' : ''}`}
           >
             <Server className="w-4 h-4 shrink-0" />
@@ -117,17 +114,6 @@ export function Header() {
               <span className="text-xs font-medium">Update available</span>
             </Button>
           )}
-          <a
-            href={DOCS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Documentation"
-            aria-label="Documentation"
-            className="inline-flex items-center gap-1.5 rounded px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer text-white hover:bg-blue-500! dark:text-gray-400 dark:hover:bg-gray-700! dark:hover:text-white! focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500"
-          >
-            <BookOpen className="w-4 h-4 shrink-0" />
-            Docs
-          </a>
           <Button
             onClick={helpDialog.open}
             variant="icon"

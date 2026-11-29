@@ -10,6 +10,7 @@ import { ConfirmDialog } from './ConfirmDialog';
 import { RenameForm } from '../forms/RenameForm';
 import { NewCollectionForm } from '../forms/NewCollectionForm';
 import { NewFolderForm } from '../forms/NewFolderForm';
+import { SaveRequestForm } from '../forms/SaveRequestForm';
 import { ImportOpenApiForm } from '../forms/ImportOpenApiForm';
 import { CollectionRunnerDialog } from './CollectionRunnerDialog';
 import { DocsDialog } from './docs/DocsDialog';
@@ -45,6 +46,11 @@ interface RenameFolderData {
 interface NewFolderData {
   collectionId: string;
   parentId?: string;
+}
+
+interface NewRequestData {
+  collectionId: string;
+  folderId?: string;
 }
 
 export function CollectionsSidebar() {
@@ -93,6 +99,7 @@ export function CollectionsSidebar() {
     handleDragEnd,
     handleDragCancel,
     activeCollection,
+    activeFolder,
     activeRequest,
   } = useSidebarDragDrop();
 
@@ -122,6 +129,7 @@ export function CollectionsSidebar() {
   const renameCollectionDialog = useDialogWithData<RenameCollectionData>();
   const renameFolderDialog = useDialogWithData<RenameFolderData>();
   const newFolderDialog = useDialogWithData<NewFolderData>();
+  const newRequestDialog = useDialogWithData<NewRequestData>();
   const [actionsMenuPos, setActionsMenuPos] = useState<{ x: number; y: number } | null>(null);
   const actionsButtonRef = useRef<HTMLButtonElement>(null);
   const [docsDialogOpen, setDocsDialogOpen] = useState(false);
@@ -328,6 +336,7 @@ export function CollectionsSidebar() {
                     onRenameCollection={(id, name) => renameCollectionDialog.open({ id, name })}
                     onRenameFolder={(collectionId, id, name) => renameFolderDialog.open({ collectionId, id, name })}
                     onCreateFolder={(collectionId, parentId) => newFolderDialog.open({ collectionId, parentId })}
+                    onCreateRequest={(collectionId, folderId) => newRequestDialog.open({ collectionId, folderId })}
                     onOpenDocs={id => {
                       setDocsInitialNodeId(id);
                       setDocsDialogOpen(true);
@@ -343,6 +352,12 @@ export function CollectionsSidebar() {
                   <span className="text-sm font-medium text-gray-900 dark:text-gray-100 truncate">
                     {activeCollection.name}
                   </span>
+                </div>
+              )}
+              {activeFolder && (
+                <div className="bg-white dark:bg-gray-900 shadow-lg border border-gray-200 dark:border-gray-700 rounded py-2 px-3 flex items-center gap-2 opacity-90">
+                  <FolderIcon className="w-4 h-4 text-amber-500 dark:text-amber-400 shrink-0" />
+                  <span className="text-sm text-gray-700 dark:text-gray-300 truncate">{activeFolder.name}</span>
                 </div>
               )}
               {activeRequest &&
@@ -391,6 +406,18 @@ export function CollectionsSidebar() {
             parentId={newFolderDialog.data.parentId}
             onSuccess={newFolderDialog.close}
             onCancel={newFolderDialog.close}
+          />
+        )}
+      </Dialog>
+
+      <Dialog isOpen={newRequestDialog.isOpen} onClose={newRequestDialog.close} title="New Request">
+        {newRequestDialog.data && (
+          <SaveRequestForm
+            mode="create"
+            preselectedCollectionId={newRequestDialog.data.collectionId}
+            preselectedFolderId={newRequestDialog.data.folderId}
+            onSuccess={newRequestDialog.close}
+            onCancel={newRequestDialog.close}
           />
         )}
       </Dialog>

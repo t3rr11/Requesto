@@ -2,6 +2,29 @@ import { Menu, shell, dialog, app } from 'electron';
 import { state } from './state';
 import { isDev } from './constants';
 
+const ZOOM_FACTORS = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 5];
+
+function applyZoom(factor: number): void {
+  const webContents = state.mainWindow?.webContents;
+  if (!webContents) return;
+  webContents.setZoomFactor(factor);
+  webContents.send('zoom:changed', Math.round(factor * 100));
+}
+
+function zoomIn(): void {
+  const webContents = state.mainWindow?.webContents;
+  if (!webContents) return;
+  const current = Math.round(webContents.getZoomFactor() * 100) / 100;
+  applyZoom(ZOOM_FACTORS.find(f => f > current) ?? ZOOM_FACTORS[ZOOM_FACTORS.length - 1]);
+}
+
+function zoomOut(): void {
+  const webContents = state.mainWindow?.webContents;
+  if (!webContents) return;
+  const current = Math.round(webContents.getZoomFactor() * 100) / 100;
+  applyZoom([...ZOOM_FACTORS].reverse().find(f => f < current) ?? ZOOM_FACTORS[0]);
+}
+
 export function createAppMenu(): void {
   const template: Electron.MenuItemConstructorOptions[] = [
     {
@@ -37,9 +60,9 @@ export function createAppMenu(): void {
         { role: 'forceReload' },
         { role: 'toggleDevTools' },
         { type: 'separator' },
-        { role: 'resetZoom' },
-        { role: 'zoomIn' },
-        { role: 'zoomOut' },
+        { label: 'Reset Zoom', accelerator: 'CmdOrCtrl+0', click: () => applyZoom(1) },
+        { label: 'Zoom In', accelerator: 'CmdOrCtrl+=', click: zoomIn },
+        { label: 'Zoom Out', accelerator: 'CmdOrCtrl+-', click: zoomOut },
         { type: 'separator' },
         { role: 'togglefullscreen' },
         { type: 'separator' },

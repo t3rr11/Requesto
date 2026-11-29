@@ -1,10 +1,8 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import type { Collection, SavedRequest } from '../../store/collections/types';
 import { useDroppable, useDndContext } from '@dnd-kit/core';
-import { useSortable } from '@dnd-kit/sortable';
+import { SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
-import { useCollectionsStore } from '../../store/collections/store';
 import { useUIStore } from '../../store/ui/store';
 import { FolderItem } from './FolderItem';
 import { RequestItem } from './RequestItem';
@@ -16,7 +14,6 @@ import { CollectionRunnerDialog } from '../CollectionRunnerDialog';
 import { CollectionVariablesDialog } from '../../forms/CollectionVariablesDialog';
 import { useCollectionContextMenus } from '../../hooks/useCollectionContextMenus';
 import { useItemActions } from '../../hooks/useItemActions';
-import { useItemDragDrop } from '../../hooks/useItemDragDrop';
 import {
   ChevronRight,
   ChevronDown,
@@ -33,6 +30,7 @@ interface CollectionItemProps {
   onRenameCollection: (collectionId: string, collectionName: string) => void;
   onRenameFolder: (collectionId: string, folderId: string, folderName: string) => void;
   onCreateFolder: (collectionId: string, parentId?: string) => void;
+  onCreateRequest: (collectionId: string, folderId?: string) => void;
   onOpenDocs: (collectionId: string) => void;
 }
 
@@ -43,8 +41,9 @@ export function CollectionItem({
   onRenameCollection,
   onRenameFolder,
   onCreateFolder,
+  onCreateRequest,
   onOpenDocs,
-}: CollectionItemProps) {
+}: Readonly<CollectionItemProps>) {
   const { expandedCollections, toggleCollection, selectedRequestIds, toggleRequestSelection, clearSelection } =
     useUIStore();
 
@@ -80,20 +79,8 @@ export function CollectionItem({
     onRenameRequest,
     onRenameCollection,
     onCreateFolder,
+    onCreateRequest,
     onOpenDocs,
-  });
-
-  const {
-    isDragOver,
-    handleDragOver,
-    handleDragLeave,
-  } = useItemDragDrop({
-    onDropFolder: async (collectionId, folderId) => {
-      if (folderId !== collection.id) {
-        const { moveFolder } = useCollectionsStore.getState();
-        await moveFolder(collectionId, folderId, collection.id, undefined);
-      }
-    },
   });
 
   const { setNodeRef: setCollectionDropRef, isOver: isRequestDragOver } = useDroppable({
@@ -149,18 +136,6 @@ export function CollectionItem({
 
   const showExpanded = isSearching || isExpanded;
 
-  const handleDrop = async (e: React.DragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (e.dataTransfer.types.includes('application/folder')) {
-      const data = JSON.parse(e.dataTransfer.getData('application/folder'));
-      if (data.folderId !== collection.id) {
-        const { moveFolder } = useCollectionsStore.getState();
-        await moveFolder(data.collectionId, data.folderId, collection.id, undefined);
-      }
-    }
-  };
-
   const rootFolders = filteredRootFolders;
   const rootRequests = filteredRootRequests;
   const totalItems = collection.requests.length;
@@ -175,15 +150,12 @@ export function CollectionItem({
       <div
         ref={setCollectionDropRef}
         className={`px-3 py-2 cursor-pointer flex items-center justify-between group transition-colors ${
-          !isDraggingCollection && (isDragOver || isRequestDragOver)
+          !isDraggingCollection && isRequestDragOver
             ? 'bg-blue-50 dark:bg-blue-900/30 border-l-2 border-blue-500'
             : 'hover:bg-gray-50 dark:hover:bg-gray-800/60'
         }`}
         onClick={() => toggleCollection(collection.id)}
         onContextMenu={e => openCollectionContextMenu(e, collection.id, collection.name)}
-        onDragOver={handleDragOver}
-        onDragLeave={handleDragLeave}
-        onDrop={handleDrop}
         {...attributes}
         {...listeners}
       >
@@ -239,6 +211,7 @@ export function CollectionItem({
               onRenameRequest={onRenameRequest}
               onRenameFolder={onRenameFolder}
               onCreateFolder={onCreateFolder}
+              onCreateRequest={onCreateRequest}
             />
           ))}
 

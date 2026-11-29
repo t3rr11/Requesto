@@ -29,6 +29,7 @@ interface ElectronAPI {
   update: ElectronUpdateAPI;
   onWindowFocus: (callback: () => void) => () => void;
   onWindowBlur: (callback: () => void) => () => void;
+  onZoomChanged: (callback: (percent: number) => void) => () => void;
 }
 
 interface Window {
