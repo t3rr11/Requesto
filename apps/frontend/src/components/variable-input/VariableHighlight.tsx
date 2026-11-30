@@ -5,6 +5,7 @@ interface VariableHighlightProps {
   value: string;
   enabledVariables: EnvironmentVariable[];
   className?: string;
+  overlayRef?: React.RefObject<HTMLDivElement | null>;
   onVariableHover: (e: React.MouseEvent, varKey: string) => void;
   onVariableLeave: () => void;
   onVariableClick: (varKey: string, instanceIndex: number) => void;
@@ -14,6 +15,7 @@ export function VariableHighlight({
   value,
   enabledVariables,
   className,
+  overlayRef,
   onVariableHover,
   onVariableLeave,
   onVariableClick,
@@ -74,6 +76,7 @@ export function VariableHighlight({
 
   return (
     <div
+      ref={overlayRef}
       className={`absolute inset-0 pointer-events-none ${className} whitespace-pre overflow-hidden`}
       aria-hidden="true"
     >

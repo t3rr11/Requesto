@@ -48,6 +48,7 @@ export function VariableAwareInput({
   const [manualSuggestions, setManualSuggestions] = useState(false);
   const [clickedVariableStart, setClickedVariableStart] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
+  const highlightRef = useRef<HTMLDivElement>(null);
   const suggestionsRef = useRef<HTMLDivElement>(null);
   const { variables: enabledVariables, getSource } = useVariableScope(collectionId);
 
@@ -71,6 +72,19 @@ export function VariableAwareInput({
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [manualSuggestions]);
+
+  // EXPLAIN: Keep the highlight overlay aligned with the input's horizontal scroll.
+  const syncHighlightScroll = () => {
+    if (highlightRef.current && inputRef.current) {
+      highlightRef.current.scrollLeft = inputRef.current.scrollLeft;
+    }
+  };
+
+  useEffect(() => {
+    syncHighlightScroll();
+  }, [value]);
+
+  const handleInputScroll = () => syncHighlightScroll();
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     onChange(e.target.value);
@@ -107,21 +121,29 @@ export function VariableAwareInput({
     const lastOpenBrace =
       clickedVariableStart >= 0 ? clickedVariableStart : textBeforeCursor.lastIndexOf('{{');
 
+    let start = position;
+    let end = position;
+
     if (lastOpenBrace !== -1) {
-      const textFromStart = value.substring(lastOpenBrace);
-      const closingBraces = textFromStart.indexOf('}}');
-      const endPosition = closingBraces !== -1 ? lastOpenBrace + closingBraces + 2 : position;
-
-      const before = value.substring(0, lastOpenBrace);
-      const after = value.substring(endPosition);
-      onChange(`${before}{{${varKey}}}${after}`);
-
-      setTimeout(() => {
-        const newPosition = lastOpenBrace + varKey.length + 4;
-        input.setSelectionRange(newPosition, newPosition);
-        input.focus();
-      }, 0);
+      if (clickedVariableStart >= 0) {
+        const closingBraces = value.indexOf('}}', position);
+        start = lastOpenBrace;
+        end = closingBraces !== -1 ? closingBraces + 2 : position;
+      } else if (!textBeforeCursor.substring(lastOpenBrace).includes('}}')) {
+        start = lastOpenBrace;
+        end = position;
+      }
     }
+
+    const before = value.substring(0, start);
+    const after = value.substring(end);
+    onChange(`${before}{{${varKey}}}${after}`);
+
+    setTimeout(() => {
+      const newPosition = start + varKey.length + 4;
+      input.setSelectionRange(newPosition, newPosition);
+      input.focus();
+    }, 0);
 
     setManualSuggestions(false);
     setClickedVariableStart(-1);
@@ -186,6 +208,7 @@ export function VariableAwareInput({
         value={value}
         onChange={handleInputChange}
         onKeyDown={handleKeyDown}
+        onScroll={handleInputScroll}
         placeholder={placeholder}
         disabled={disabled}
         className={`${className} relative bg-transparent caret-gray-900 dark:caret-gray-100`}
@@ -195,6 +218,7 @@ export function VariableAwareInput({
         value={value}
         enabledVariables={enabledVariables}
         className={className}
+        overlayRef={highlightRef}
         onVariableHover={handleVariableHover}
         onVariableLeave={handleVariableLeave}
         onVariableClick={handleVariableClick}
