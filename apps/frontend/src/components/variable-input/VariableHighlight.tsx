@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 import type { EnvironmentVariable } from '../../store/environments/types';
+import type { VariableSource } from '../../hooks/useVariableScope';
+import { SCOPE_STYLES } from './ScopeStyles';
 
 interface VariableHighlightProps {
   value: string;
@@ -7,18 +9,8 @@ interface VariableHighlightProps {
   className?: string;
   overlayRef?: React.RefObject<HTMLSpanElement | null>;
   hoveredStart?: number;
+  getSource?: (key: string) => VariableSource | undefined;
 }
-
-const variableColors = {
-  defined: {
-    idle: 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400',
-    hovered: 'bg-blue-200 dark:bg-blue-900/60 text-blue-700 dark:text-blue-400',
-  },
-  undefined: {
-    idle: 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-400',
-    hovered: 'bg-yellow-200 dark:bg-yellow-900/60 text-yellow-700 dark:text-yellow-400',
-  },
-};
 
 export function VariableHighlight({
   value,
@@ -26,6 +18,7 @@ export function VariableHighlight({
   className,
   overlayRef,
   hoveredStart = -1,
+  getSource,
 }: VariableHighlightProps) {
   if (!value) return null;
 
@@ -46,8 +39,11 @@ export function VariableHighlight({
       const instanceIndex = variableInstances.get(varKey) || 0;
       variableInstances.set(varKey, instanceIndex + 1);
 
-      const colors =
-        variableColors[isDefined ? 'defined' : 'undefined'][match.index === hoveredStart ? 'hovered' : 'idle'];
+      const state = match.index === hoveredStart ? 'hovered' : 'idle';
+      const source = isDefined ? getSource?.(varKey) : undefined;
+      const colors = isDefined
+        ? (source ? SCOPE_STYLES[source.scope].highlight[state] : SCOPE_STYLES.Environment.highlight[state])
+        : SCOPE_STYLES.undefined.highlight[state];
 
       parts.push(
         <span

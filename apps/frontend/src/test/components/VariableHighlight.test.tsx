@@ -24,9 +24,23 @@ describe('VariableHighlight', () => {
     expect(screen.getByText('{{host}}').className).toContain('bg-blue-100');
   });
 
-  it('applies yellow style for undefined variables', () => {
+  it('applies red style for undefined variables', () => {
     render(<VariableHighlight value="{{unknown}}" enabledVariables={enabledVars} />);
-    expect(screen.getByText('{{unknown}}').className).toContain('bg-yellow-100');
+    expect(screen.getByText('{{unknown}}').className).toContain('bg-red-100');
+  });
+
+  it('applies the scope style when getSource reports the scope', () => {
+    render(
+      <VariableHighlight
+        value="{{host}} and {{token}}"
+        enabledVariables={enabledVars}
+        getSource={key =>
+          key === 'host' ? { scope: 'Collection', name: 'My Collection' } : { scope: 'Environment', name: 'Dev' }
+        }
+      />,
+    );
+    expect(screen.getByText('{{host}}').className).toContain('bg-amber-100');
+    expect(screen.getByText('{{token}}').className).toContain('bg-blue-100');
   });
 
   it('never intercepts pointer events so the input keeps handling the mouse', () => {

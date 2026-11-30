@@ -295,6 +295,7 @@ export function VariableAwareInput({
           className={`${className}${disabled ? ' opacity-50' : ''}`}
           overlayRef={highlightRef}
           hoveredStart={hoveredStart}
+          getSource={getSource}
         />
       )}
 
@@ -314,6 +315,7 @@ export function VariableAwareInput({
         show={showSuggestions}
         variables={enabledVariables}
         currentVariable={currentVariable}
+        getSource={getSource}
         onInsert={handleInsertVariable}
       />
     </div>
