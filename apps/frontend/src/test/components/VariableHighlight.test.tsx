@@ -1,5 +1,5 @@
-import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, it, expect } from 'vitest';
+import { render, screen } from '@testing-library/react';
 import { VariableHighlight } from '../../components/variable-input/VariableHighlight';
 import type { EnvironmentVariable } from '../../store/environments/types';
 
@@ -10,102 +10,44 @@ const enabledVars: EnvironmentVariable[] = [
 
 describe('VariableHighlight', () => {
   it('renders nothing for empty value', () => {
-    const { container } = render(
-      <VariableHighlight
-        value=""
-        enabledVariables={enabledVars}
-        onVariableHover={vi.fn()}
-        onVariableLeave={vi.fn()}
-        onVariableClick={vi.fn()}
-      />,
-    );
+    const { container } = render(<VariableHighlight value="" enabledVariables={enabledVars} />);
     expect(container.firstChild).toBeNull();
   });
 
   it('renders highlighted variables', () => {
-    render(
-      <VariableHighlight
-        value="https://{{host}}/api"
-        enabledVariables={enabledVars}
-        onVariableHover={vi.fn()}
-        onVariableLeave={vi.fn()}
-        onVariableClick={vi.fn()}
-      />,
-    );
+    render(<VariableHighlight value="https://{{host}}/api" enabledVariables={enabledVars} />);
     expect(screen.getByText('{{host}}')).toBeInTheDocument();
   });
 
   it('applies blue style for defined variables', () => {
-    render(
-      <VariableHighlight
-        value="{{host}}"
-        enabledVariables={enabledVars}
-        onVariableHover={vi.fn()}
-        onVariableLeave={vi.fn()}
-        onVariableClick={vi.fn()}
-      />,
-    );
-    const varSpan = screen.getByText('{{host}}');
-    expect(varSpan.className).toContain('bg-blue-100');
+    render(<VariableHighlight value="{{host}}" enabledVariables={enabledVars} />);
+    expect(screen.getByText('{{host}}').className).toContain('bg-blue-100');
   });
 
   it('applies yellow style for undefined variables', () => {
-    render(
-      <VariableHighlight
-        value="{{unknown}}"
-        enabledVariables={enabledVars}
-        onVariableHover={vi.fn()}
-        onVariableLeave={vi.fn()}
-        onVariableClick={vi.fn()}
-      />,
-    );
-    const varSpan = screen.getByText('{{unknown}}');
-    expect(varSpan.className).toContain('bg-yellow-100');
+    render(<VariableHighlight value="{{unknown}}" enabledVariables={enabledVars} />);
+    expect(screen.getByText('{{unknown}}').className).toContain('bg-yellow-100');
   });
 
-  it('calls onVariableHover on mouse enter', () => {
-    const onHover = vi.fn();
-    render(
-      <VariableHighlight
-        value="{{host}}"
-        enabledVariables={enabledVars}
-        onVariableHover={onHover}
-        onVariableLeave={vi.fn()}
-        onVariableClick={vi.fn()}
-      />,
-    );
-    fireEvent.mouseEnter(screen.getByText('{{host}}'));
-    expect(onHover).toHaveBeenCalledWith(expect.any(Object), 'host');
+  it('never intercepts pointer events so the input keeps handling the mouse', () => {
+    const { container } = render(<VariableHighlight value="a {{host}} b" enabledVariables={enabledVars} />);
+    expect(container.firstElementChild?.className).toContain('pointer-events-none');
+    expect(screen.getByText('{{host}}').className).not.toContain('pointer-events-auto');
   });
 
-  it('calls onVariableLeave on mouse leave', () => {
-    const onLeave = vi.fn();
-    render(
-      <VariableHighlight
-        value="{{host}}"
-        enabledVariables={enabledVars}
-        onVariableHover={vi.fn()}
-        onVariableLeave={onLeave}
-        onVariableClick={vi.fn()}
-      />,
-    );
-    fireEvent.mouseLeave(screen.getByText('{{host}}'));
-    expect(onLeave).toHaveBeenCalled();
+  it('exposes variable key, instance index and start offset for hit-testing', () => {
+    render(<VariableHighlight value="{{host}} and {{host}}" enabledVariables={enabledVars} />);
+    const [first, second] = screen.getAllByText('{{host}}');
+    expect(first.dataset.varKey).toBe('host');
+    expect(first.dataset.varIndex).toBe('0');
+    expect(second.dataset.varIndex).toBe('1');
+    expect(second.dataset.varStart).toBe('13');
   });
 
-  it('calls onVariableClick with varKey and instance index', () => {
-    const onClick = vi.fn();
-    render(
-      <VariableHighlight
-        value="{{host}} and {{host}}"
-        enabledVariables={enabledVars}
-        onVariableHover={vi.fn()}
-        onVariableLeave={vi.fn()}
-        onVariableClick={onClick}
-      />,
-    );
-    const spans = screen.getAllByText('{{host}}');
-    fireEvent.click(spans[1]);
-    expect(onClick).toHaveBeenCalledWith('host', 1);
+  it('applies the hover style to the hovered variable only', () => {
+    render(<VariableHighlight value="{{host}} and {{host}}" enabledVariables={enabledVars} hoveredStart={13} />);
+    const [first, second] = screen.getAllByText('{{host}}');
+    expect(first.className).toContain('bg-blue-100');
+    expect(second.className).toContain('bg-blue-200');
   });
 });
