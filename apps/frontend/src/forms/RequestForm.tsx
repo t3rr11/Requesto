@@ -379,7 +379,7 @@ export function RequestForm({ onSend, onCancel, onChange, onFetchGraphQLSchema, 
                   onChange={handleUrlChange}
                   placeholder="Enter Request URL"
                   disabled={loading}
-                  className="w-full px-4 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded-md focus:ring-1 focus:ring-blue-500 bg-transparent text-black dark:text-gray-200"
+                  className="w-full px-2.5 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded-md focus:ring-1 focus:ring-blue-500 bg-transparent text-black dark:text-gray-200"
                   collectionId={currentTab?.collectionId}
                 />
               )}

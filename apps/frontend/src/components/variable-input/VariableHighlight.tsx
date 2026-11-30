@@ -1,22 +1,24 @@
 import type { ReactNode } from 'react';
 import type { EnvironmentVariable } from '../../store/environments/types';
+import type { VariableSource } from '../../hooks/useVariableScope';
+import { SCOPE_STYLES } from './ScopeStyles';
 
 interface VariableHighlightProps {
   value: string;
   enabledVariables: EnvironmentVariable[];
   className?: string;
-  onVariableHover: (e: React.MouseEvent, varKey: string) => void;
-  onVariableLeave: () => void;
-  onVariableClick: (varKey: string, instanceIndex: number) => void;
+  overlayRef?: React.RefObject<HTMLSpanElement | null>;
+  hoveredStart?: number;
+  getSource?: (key: string) => VariableSource | undefined;
 }
 
 export function VariableHighlight({
   value,
   enabledVariables,
   className,
-  onVariableHover,
-  onVariableLeave,
-  onVariableClick,
+  overlayRef,
+  hoveredStart = -1,
+  getSource,
 }: VariableHighlightProps) {
   if (!value) return null;
 
@@ -29,11 +31,7 @@ export function VariableHighlight({
 
     while ((match = regex.exec(value)) !== null) {
       if (match.index > lastIndex) {
-        parts.push(
-          <span key={`text-${lastIndex}`} className="text-gray-900 dark:text-gray-100">
-            {value.substring(lastIndex, match.index)}
-          </span>,
-        );
+        parts.push(<span key={`text-${lastIndex}`}>{value.substring(lastIndex, match.index)}</span>);
       }
 
       const varKey = match[1].trim();
@@ -41,32 +39,30 @@ export function VariableHighlight({
       const instanceIndex = variableInstances.get(varKey) || 0;
       variableInstances.set(varKey, instanceIndex + 1);
 
+      const state = match.index === hoveredStart ? 'hovered' : 'idle';
+      const source = isDefined ? getSource?.(varKey) : undefined;
+      const colors = isDefined
+        ? (source ? SCOPE_STYLES[source.scope].highlight[state] : SCOPE_STYLES.Environment.highlight[state])
+        : SCOPE_STYLES.undefined.highlight[state];
+
       parts.push(
         <span
           key={`var-${match.index}`}
           spellCheck="false"
-          className={`rounded pointer-events-auto cursor-pointer ${
-            isDefined
-              ? 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 hover:bg-blue-200 dark:hover:bg-blue-900/60'
-              : 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-400 hover:bg-yellow-200 dark:hover:bg-yellow-900/60'
-          }`}
-          onMouseEnter={e => onVariableHover(e, varKey)}
-          onMouseLeave={onVariableLeave}
-          onClick={() => onVariableClick(varKey, instanceIndex)}
+          data-var-key={varKey}
+          data-var-index={instanceIndex}
+          data-var-start={match.index}
+          className={`rounded ${colors}`}
         >
           {match[0]}
-        </span>,
+        </span>
       );
 
       lastIndex = match.index + match[0].length;
     }
 
     if (lastIndex < value.length) {
-      parts.push(
-        <span key={`text-${lastIndex}`} spellCheck="false" className="text-transparent">
-          {value.substring(lastIndex)}
-        </span>,
-      );
+      parts.push(<span key={`text-${lastIndex}`}>{value.substring(lastIndex)}</span>);
     }
 
     return parts;
@@ -74,10 +70,20 @@ export function VariableHighlight({
 
   return (
     <div
-      className={`absolute inset-0 pointer-events-none ${className} whitespace-pre overflow-hidden`}
+      className={`absolute inset-0 pointer-events-none ${className}`}
+      style={{
+        borderColor: 'transparent',
+        background: 'transparent',
+        boxShadow: 'none',
+        outline: 'none',
+        overflow: 'clip',
+        overflowClipMargin: 'content-box',
+      }}
       aria-hidden="true"
     >
-      {renderHighlightedContent()}
+      <span ref={overlayRef} className="inline-block whitespace-pre will-change-transform">
+        {renderHighlightedContent()}
+      </span>
     </div>
   );
 }

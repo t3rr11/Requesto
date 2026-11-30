@@ -3,7 +3,7 @@ interface VariableBadgeProps {
   hasUndefinedVariables: boolean;
 }
 
-export function VariableBadge({ variableCount, hasUndefinedVariables }: VariableBadgeProps) {
+export function VariableBadge({ variableCount, hasUndefinedVariables }: Readonly<VariableBadgeProps>) {
   if (variableCount === 0) return null;
 
   return (

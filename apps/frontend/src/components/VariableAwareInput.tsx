@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useLayoutEffect } from 'react';
 import { useVariableScope } from '../hooks/useVariableScope';
 import { useVariableDetection } from '../hooks/useVariableDetection';
 import { VariableHighlight } from './variable-input/VariableHighlight';
@@ -47,14 +47,16 @@ export function VariableAwareInput({
   const [tooltip, setTooltip] = useState<TooltipState>(emptyTooltip);
   const [manualSuggestions, setManualSuggestions] = useState(false);
   const [clickedVariableStart, setClickedVariableStart] = useState(-1);
+  const [hoveredStart, setHoveredStart] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
+  const highlightRef = useRef<HTMLSpanElement>(null);
   const suggestionsRef = useRef<HTMLDivElement>(null);
   const { variables: enabledVariables, getSource } = useVariableScope(collectionId);
 
   const { showSuggestions: autoShowSuggestions, currentVariable } = useVariableDetection(
     value,
     inputRef,
-    suggestionsRef,
+    suggestionsRef
   );
   const showSuggestions = autoShowSuggestions || manualSuggestions;
 
@@ -72,8 +74,36 @@ export function VariableAwareInput({
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [manualSuggestions]);
 
+  // EXPLAIN: Keep the highlight overlay aligned with the input's horizontal scroll.
+  const syncHighlightScroll = () => {
+    if (highlightRef.current && inputRef.current) {
+      highlightRef.current.style.transform = `translateX(${-inputRef.current.scrollLeft}px)`;
+    }
+  };
+
+  useLayoutEffect(() => {
+    syncHighlightScroll();
+  }, [value]);
+
+  const handleInputScroll = () => syncHighlightScroll();
+
+  // GOTCHA: The scroll event lags a frame behind caret/drag scrolling, so sync every frame while focused.
+  const frameRef = useRef(0);
+  const stopSyncLoop = () => cancelAnimationFrame(frameRef.current);
+  const startSyncLoop = () => {
+    stopSyncLoop();
+    const tick = () => {
+      syncHighlightScroll();
+      frameRef.current = requestAnimationFrame(tick);
+    };
+    tick();
+  };
+
+  useEffect(() => stopSyncLoop, []);
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     onChange(e.target.value);
+    handleVariableLeave();
     setManualSuggestions(false);
     setClickedVariableStart(-1);
   };
@@ -104,38 +134,44 @@ export function VariableAwareInput({
     const input = inputRef.current;
     const position = input.selectionStart || 0;
     const textBeforeCursor = value.substring(0, position);
-    const lastOpenBrace =
-      clickedVariableStart >= 0 ? clickedVariableStart : textBeforeCursor.lastIndexOf('{{');
+    const lastOpenBrace = clickedVariableStart >= 0 ? clickedVariableStart : textBeforeCursor.lastIndexOf('{{');
+
+    let start = position;
+    let end = position;
 
     if (lastOpenBrace !== -1) {
-      const textFromStart = value.substring(lastOpenBrace);
-      const closingBraces = textFromStart.indexOf('}}');
-      const endPosition = closingBraces !== -1 ? lastOpenBrace + closingBraces + 2 : position;
-
-      const before = value.substring(0, lastOpenBrace);
-      const after = value.substring(endPosition);
-      onChange(`${before}{{${varKey}}}${after}`);
-
-      setTimeout(() => {
-        const newPosition = lastOpenBrace + varKey.length + 4;
-        input.setSelectionRange(newPosition, newPosition);
-        input.focus();
-      }, 0);
+      if (clickedVariableStart >= 0) {
+        const closingBraces = value.indexOf('}}', position);
+        start = lastOpenBrace;
+        end = closingBraces !== -1 ? closingBraces + 2 : position;
+      } else if (!textBeforeCursor.substring(lastOpenBrace).includes('}}')) {
+        start = lastOpenBrace;
+        end = position;
+      }
     }
+
+    const before = value.substring(0, start);
+    const after = value.substring(end);
+    onChange(`${before}{{${varKey}}}${after}`);
+
+    setTimeout(() => {
+      const newPosition = start + varKey.length + 4;
+      input.setSelectionRange(newPosition, newPosition);
+      input.focus();
+    }, 0);
 
     setManualSuggestions(false);
     setClickedVariableStart(-1);
   };
 
-  const handleVariableHover = (e: React.MouseEvent, varKey: string) => {
-    const rect = (e.target as HTMLElement).getBoundingClientRect();
+  const handleVariableHover = (rect: DOMRect, varKey: string) => {
     const variable = enabledVariables.find(v => v.key === varKey);
 
     if (variable) {
       const source = getSource(varKey);
       setTooltip({
         show: true,
-        x: rect.left,
+        x: Math.max(rect.left, inputRef.current?.getBoundingClientRect().left ?? rect.left),
         y: rect.bottom + 5,
         variableKey: variable.key,
         variableValue: variable.currentValue ?? variable.value,
@@ -146,7 +182,55 @@ export function VariableAwareInput({
     }
   };
 
-  const handleVariableLeave = () => setTooltip(emptyTooltip);
+  const handleVariableLeave = () => {
+    setTooltip(emptyTooltip);
+    setHoveredStart(-1);
+  };
+
+  const findVariableAt = (clientX: number, clientY: number) => {
+    const input = inputRef.current;
+    const overlay = highlightRef.current;
+    if (!input || !overlay) return null;
+
+    const inputRect = input.getBoundingClientRect();
+    if (clientY < inputRect.top || clientY > inputRect.bottom) return null;
+
+    const { paddingLeft, paddingRight } = getComputedStyle(input);
+    const minX = inputRect.left + Number.parseFloat(paddingLeft);
+    const maxX = inputRect.right - Number.parseFloat(paddingRight);
+
+    for (const el of overlay.querySelectorAll<HTMLElement>('[data-var-key]')) {
+      const rect = el.getBoundingClientRect();
+      if (clientX >= Math.max(rect.left, minX) && clientX <= Math.min(rect.right, maxX)) {
+        return {
+          rect,
+          key: el.dataset.varKey ?? '',
+          index: Number(el.dataset.varIndex),
+          start: Number(el.dataset.varStart),
+        };
+      }
+    }
+    return null;
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLInputElement>) => {
+    const hit = e.buttons === 0 ? findVariableAt(e.clientX, e.clientY) : null;
+    e.currentTarget.style.cursor = hit ? 'pointer' : '';
+    if (!hit) {
+      if (hoveredStart !== -1) handleVariableLeave();
+      return;
+    }
+    if (hit.start !== hoveredStart) {
+      setHoveredStart(hit.start);
+      handleVariableHover(hit.rect, hit.key);
+    }
+  };
+
+  const handleInputClick = (e: React.MouseEvent<HTMLInputElement>) => {
+    if (e.currentTarget.selectionStart !== e.currentTarget.selectionEnd) return;
+    const hit = findVariableAt(e.clientX, e.clientY);
+    if (hit) handleVariableClick(hit.key, hit.index);
+  };
 
   const handleVariableClick = (varKey: string, clickIndex: number) => {
     if (!inputRef.current) return;
@@ -177,6 +261,8 @@ export function VariableAwareInput({
     }
   };
 
+  const showOverlay = type !== 'password';
+
   return (
     <div className="relative w-full">
       <input
@@ -186,19 +272,32 @@ export function VariableAwareInput({
         value={value}
         onChange={handleInputChange}
         onKeyDown={handleKeyDown}
+        onScroll={handleInputScroll}
+        onSelect={syncHighlightScroll}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleVariableLeave}
+        onClick={handleInputClick}
+        onFocus={startSyncLoop}
+        onBlur={() => {
+          stopSyncLoop();
+          syncHighlightScroll();
+        }}
         placeholder={placeholder}
         disabled={disabled}
+        style={showOverlay ? { color: 'transparent' } : undefined}
         className={`${className} relative bg-transparent caret-gray-900 dark:caret-gray-100`}
       />
 
-      <VariableHighlight
-        value={value}
-        enabledVariables={enabledVariables}
-        className={className}
-        onVariableHover={handleVariableHover}
-        onVariableLeave={handleVariableLeave}
-        onVariableClick={handleVariableClick}
-      />
+      {showOverlay && (
+        <VariableHighlight
+          value={value}
+          enabledVariables={enabledVariables}
+          className={`${className}${disabled ? ' opacity-50' : ''}`}
+          overlayRef={highlightRef}
+          hoveredStart={hoveredStart}
+          getSource={getSource}
+        />
+      )}
 
       <VariableTooltip
         show={tooltip.show}
@@ -216,6 +315,7 @@ export function VariableAwareInput({
         show={showSuggestions}
         variables={enabledVariables}
         currentVariable={currentVariable}
+        getSource={getSource}
         onInsert={handleInsertVariable}
       />
     </div>
