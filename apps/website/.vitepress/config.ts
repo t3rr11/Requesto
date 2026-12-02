@@ -106,6 +106,7 @@ export default defineConfig({
     nav: [
       { text: 'Home', link: '/' },
       { text: 'Documentation', link: '/guide/introduction' },
+      { text: 'Compare', link: '/compare/' },
       { text: 'Search', link: '/search' },
       { text: 'Download', link: '/guide/download' },
       {
@@ -115,6 +116,16 @@ export default defineConfig({
     ],
 
     sidebar: [
+      {
+        text: 'Compare',
+        items: [
+          { text: 'Compare API Clients', link: '/compare/' },
+          { text: 'Requesto vs Postman', link: '/compare/requesto-vs-postman' },
+          { text: 'Requesto vs Bruno', link: '/compare/requesto-vs-bruno' },
+          { text: 'Requesto vs Hoppscotch', link: '/compare/requesto-vs-hoppscotch' },
+          { text: 'Requesto vs Insomnia', link: '/compare/requesto-vs-insomnia' },
+        ],
+      },
       {
         text: 'Introduction',
         items: [
