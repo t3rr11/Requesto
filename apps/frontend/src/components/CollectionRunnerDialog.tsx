@@ -3,6 +3,7 @@ import { Dialog } from './Dialog';
 import { useEnvironmentStore } from '../store/environments/store';
 import { useCollectionsStore } from '../store/collections/store';
 import { useRequestStore } from '../store/request/store';
+import { useTabsStore } from '../store/tabs/store';
 import { runCollections, buildCollectionItems, buildWorkspaceItems } from 'requesto-engine/runner';
 import type { RunnerEvent, ScriptEnvOverrides, ScriptVarsContext } from 'requesto-engine/runner';
 import { browserScriptRunner } from '../helpers/scriptRunner';
@@ -30,6 +31,7 @@ export function CollectionRunnerDialog({ isOpen, onClose, collections, folderId 
   const { environmentsData, updateCurrentValues, resetCurrentValues } = useEnvironmentStore();
   const { updateCollectionCurrentValues, resetCollectionCurrentValue } = useCollectionsStore();
   const { sendRequest } = useRequestStore();
+  const tabs = useTabsStore(s => s.tabs);
   const warnOnHttpErrors = useSettingsStore(s => s.warnOnHttpErrors);
 
   // The dialog renders even when closed (and the store's collections can be
@@ -126,6 +128,15 @@ export function CollectionRunnerDialog({ isOpen, onClose, collections, folderId 
     () => requests.filter(r => !excludedCollections.has(r.collectionId)),
     [requests, excludedCollections],
   );
+
+  const unsavedCount = useMemo(() => {
+    const runnableIds = new Set(requests.map(r => r.id));
+    return new Set(
+      Object.values(tabs)
+        .filter(tab => tab.isDirty && tab.savedRequestId && runnableIds.has(tab.savedRequestId))
+        .map(tab => tab.savedRequestId as string),
+    ).size;
+  }, [tabs, requests]);
 
   // EXPLAIN: the resolved values at run start become the baseline, so diffs survive the post-run persistence.
   const buildVariablesState = useCallback((): RunnerVariablesState => {
@@ -397,6 +408,7 @@ export function CollectionRunnerDialog({ isOpen, onClose, collections, folderId 
             warnedCount={warnedCount}
             totalTests={totalTests}
             passedTests={passedTests}
+            unsavedCount={unsavedCount}
             onRun={handleRun}
             onStop={handleStop}
             onReset={handleReset}
