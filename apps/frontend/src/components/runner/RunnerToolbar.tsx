@@ -1,5 +1,6 @@
-import { Play, Square } from 'lucide-react';
+import { AlertTriangle, Play, Square } from 'lucide-react';
 import { Button } from '../Button';
+import { Tooltip } from '../Tooltip';
 
 interface RunnerToolbarProps {
   running: boolean;
@@ -11,6 +12,7 @@ interface RunnerToolbarProps {
   warnedCount: number;
   totalTests: number;
   passedTests: number;
+  unsavedCount?: number;
   onRun: () => void;
   onStop: () => void;
   onReset: () => void;
@@ -26,6 +28,7 @@ export function RunnerToolbar({
   warnedCount,
   totalTests,
   passedTests,
+  unsavedCount = 0,
   onRun,
   onStop,
   onReset,
@@ -58,6 +61,14 @@ export function RunnerToolbar({
         <Button variant="ghost" size="sm" onClick={onReset}>
           Reset
         </Button>
+      )}
+      {unsavedCount > 0 && (
+        <Tooltip content="The runner only uses the saved request context. You should save your changes before you run them.">
+          <span className="flex items-center gap-1.5 text-sm text-amber-600 dark:text-amber-400 cursor-default">
+            <AlertTriangle className="w-4 h-4 shrink-0" />
+            <span className="font-medium">{unsavedCount} unsaved</span>
+          </span>
+        </Tooltip>
       )}
       <div className="ml-auto flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
         {finishedCount > 0 && (
