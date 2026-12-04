@@ -13,10 +13,10 @@ The desktop installers are **not code-signed**. Windows SmartScreen and macOS Ga
 Code signing requires purchasing a certificate from a trusted Certificate Authority, which is a cost this project doesn't have the backing for. The binaries are built directly from the public source code, but without a signature your OS has no way to verify that.
 
 If you'd rather not trust a pre-built binary:
-- **Review the source** — the full codebase is on [GitHub](https://github.com/t3rr11/Requesto)
-- **Run with Docker** — no executable to trust, just `docker run` ([instructions](/deployment/docker))
-- **Run in dev mode** — clone the repo, `npm install`, `npm run dev`
-- **Build your own binary** — follow the [Building from Source](/deployment/building) guide to package the `.exe` yourself from code you can audit
+- **Review the source** - The full codebase is on [GitHub](https://github.com/t3rr11/Requesto)
+- **Run with Docker** - No executable to trust, just `docker run` ([instructions](/deployment/docker))
+- **Run in dev mode** - Clone the repo, `npm install`, `npm run dev`
+- **Build your own binary** - Follow the [Building from Source](/deployment/building) guide to package the `.exe` yourself from code you can audit
 :::
 
 ## Installation
@@ -35,7 +35,7 @@ Windows SmartScreen may warn about an unrecognized app since the binary isn't co
 
 Open the `.dmg` and drag Requesto to Applications.
 
-Because the app isn't code-signed, Gatekeeper will block the first launch with an *"Apple could not verify…"* prompt. Click **Cancel** (don't choose "Move to Trash" — that deletes the app), then allow it:
+Because the app isn't code-signed, Gatekeeper will block the first launch with an *"Apple could not verify…"* prompt. Click **Cancel** (don't choose "Move to Trash", that deletes the app), then allow it:
 
 1. Open **System Settings → Privacy & Security**
 2. Scroll down to the **Security** section and click **Open Anyway** next to "Requesto.app"
@@ -47,7 +47,7 @@ Alternatively, strip the quarantine flag from Terminal instead:
 xattr -dr com.apple.quarantine /Applications/Requesto.app
 ```
 
-Both approaches are one-time only — the app launches normally after that.
+Both approaches are one-time only and the app launches normally after that.
 
 **Data location**: `~/Library/Application Support/requesto-electron/data`
 
@@ -69,10 +69,10 @@ Requesto checks for a new version automatically when it launches. If one is avai
 
 Click the icon to open the update dialog, which shows the new version number and any release notes. From there:
 
-1. Click **Download Update** — the installer downloads in the background and a progress bar is shown.
-2. Once complete, click **Restart & Install** — the app closes, installs silently, and relaunches.
+1. Click **Download Update** - The installer downloads in the background and a progress bar is shown.
+2. Once complete, click **Restart & Install** - The app closes, installs silently, and relaunches.
 
-On Windows the installer runs in-place using NSIS, so your taskbar and Start Menu shortcuts are preserved across updates. You can also dismiss the dialog and install later — the badge stays visible until you restart.
+On Windows the installer runs in-place using NSIS, so your taskbar and Start Menu shortcuts are preserved across updates. You can also dismiss the dialog and install later as the badge stays visible until you restart.
 
 On macOS, silent in-place updates aren't possible for unsigned apps, so instead of installing automatically you'll be given the downloaded file and instructions to drag the new version into Applications manually. Your data is not affected.
 

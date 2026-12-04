@@ -43,7 +43,7 @@ export default defineConfig({
     ['meta', { property: 'og:image', content: `${SITE_URL}/og-image.png` }],
     ['meta', { property: 'og:image:width', content: '1200' }],
     ['meta', { property: 'og:image:height', content: '630' }],
-    ['meta', { property: 'og:image:alt', content: 'Requesto — self-hosted API client' }],
+    ['meta', { property: 'og:image:alt', content: 'Requesto - self-hosted API client' }],
     // Twitter Card
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'twitter:image', content: `${SITE_URL}/og-image.png` }],
@@ -106,7 +106,7 @@ export default defineConfig({
     nav: [
       { text: 'Home', link: '/' },
       { text: 'Documentation', link: '/guide/introduction' },
-      { text: 'Compare', link: '/compare/' },
+      { text: 'Alternative', link: '/alternative/' },
       { text: 'Search', link: '/search' },
       { text: 'Download', link: '/guide/download' },
       {
@@ -116,16 +116,6 @@ export default defineConfig({
     ],
 
     sidebar: [
-      {
-        text: 'Compare',
-        items: [
-          { text: 'Compare API Clients', link: '/compare/' },
-          { text: 'Requesto vs Postman', link: '/compare/requesto-vs-postman' },
-          { text: 'Requesto vs Bruno', link: '/compare/requesto-vs-bruno' },
-          { text: 'Requesto vs Hoppscotch', link: '/compare/requesto-vs-hoppscotch' },
-          { text: 'Requesto vs Insomnia', link: '/compare/requesto-vs-insomnia' },
-        ],
-      },
       {
         text: 'Introduction',
         items: [
@@ -184,6 +174,16 @@ export default defineConfig({
       {
         text: 'Security',
         items: [{ text: 'Security', link: '/security' }],
+      },
+      {
+        text: 'Alternatives',
+        items: [
+          { text: 'Requesto Alternatives', link: '/alternative/' },
+          { text: 'Requesto vs Postman', link: '/alternative/requesto-vs-postman' },
+          { text: 'Requesto vs Bruno', link: '/alternative/requesto-vs-bruno' },
+          { text: 'Requesto vs Hoppscotch', link: '/alternative/requesto-vs-hoppscotch' },
+          { text: 'Requesto vs Insomnia', link: '/alternative/requesto-vs-insomnia' },
+        ],
       },
     ],
 

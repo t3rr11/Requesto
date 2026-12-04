@@ -1,11 +1,11 @@
 ---
 title: Requesto vs Hoppscotch
-description: The two open source API clients you can self-host. Compare CORS handling, storage, git support, what ships free and what is paid. Checked December 2026.
+description: Looking for a Hoppscotch alternative? These are the two open source API clients you can self-host. Compare CORS handling, storage, git support, what ships free and what is paid. Checked December 2026.
 head:
   - - script
     - type: application/ld+json
     - |-
-      {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is Requesto different from Hoppscotch?","acceptedAnswer":{"@type":"Answer","text":"Both are open source and self-hostable. Requesto makes API requests from its backend, so CORS restrictions never block calls, and stores data as JSON files. Hoppscotch is browser-first, so it needs a browser extension or agent for APIs without permissive CORS headers, and stores data in a database. Requesto also includes a git UI and a mock server free, where Hoppscotch puts mocking and team features on its Business plan."}},{"@type":"Question","name":"Why does Hoppscotch fail with CORS and Requesto does not?","acceptedAnswer":{"@type":"Answer","text":"In the Hoppscotch web app, requests are made by your browser, so any API that does not send permissive CORS headers is unreachable, and localhost endpoints often need the extension or agent. Requesto requests are made by its backend server, either the desktop app process or your self-hosted server, so CORS never applies."}},{"@type":"Question","name":"What does Hoppscotch cost?","acceptedAnswer":{"@type":"Answer","text":"The free cloud plan covers a personal workspace. Business costs 6 US dollars per user per month and adds team workspaces, shared collections, published docs and mocking. Enterprise at 11 adds SSO, SCIM, RBAC and audit logs. Self-hosted enterprise pricing is not published. Requesto is free with no tiers."}},{"@type":"Question","name":"Does Requesto support WebSocket or MQTT like Hoppscotch?","acceptedAnswer":{"@type":"Answer","text":"No. Requesto supports HTTP, GraphQL and Server-Sent Events. Hoppscotch supports HTTP, GraphQL, WebSocket, SSE, Socket.IO and MQTT, though not gRPC."}},{"@type":"Question","name":"Is Requesto or Hoppscotch easier to self-host?","acceptedAnswer":{"@type":"Answer","text":"Both ship Docker images. Requesto is a single container with JSON file storage, so backups are a folder copy. Hoppscotch self-hosting runs a database-backed web app with more moving parts. Neither is hard, Requesto is lighter."}}]}
+      {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is Requesto different from Hoppscotch?","acceptedAnswer":{"@type":"Answer","text":"Both are open source and self-hostable. Requesto makes API requests from its backend, so CORS restrictions never block calls, and stores data as JSON files. Hoppscotch is browser-first, so it needs a browser extension or agent for APIs without permissive CORS headers, and stores data in a database. Requesto also includes a git UI and a mock server free, where Hoppscotch puts mocking and team features on its Business plan."}},{"@type":"Question","name":"Why does Hoppscotch fail with CORS and Requesto does not?","acceptedAnswer":{"@type":"Answer","text":"In the Hoppscotch web app, requests are made by your browser, so any API that does not send permissive CORS headers is unreachable, and localhost endpoints often need the extension or agent. Requesto requests are made by its backend server, either the desktop app process or your self-hosted server, so CORS never applies."}},{"@type":"Question","name":"What does Hoppscotch cost?","acceptedAnswer":{"@type":"Answer","text":"The free cloud plan covers a personal workspace. Business costs 6 US dollars per user per month and adds team workspaces, shared collections, published docs and mocking. Enterprise at 11 adds SSO, SCIM, RBAC and audit logs. Self-hosted enterprise pricing is not published. Requesto is free with no tiers."}},{"@type":"Question","name":"Does Requesto support WebSocket or MQTT like Hoppscotch?","acceptedAnswer":{"@type":"Answer","text":"Not yet. Requesto supports HTTP, GraphQL and Server-Sent Events today; WebSocket support is a natural future addition but is not there at the moment. Hoppscotch supports HTTP, GraphQL, WebSocket, SSE, Socket.IO and MQTT, though not gRPC."}},{"@type":"Question","name":"Is Requesto or Hoppscotch easier to self-host?","acceptedAnswer":{"@type":"Answer","text":"Both ship Docker images. Requesto is a single container with JSON file storage, so backups are a folder copy. Hoppscotch self-hosting runs a database-backed web app with more moving parts. Neither is hard, Requesto is lighter."}}]}
 ---
 
 # Requesto vs Hoppscotch
@@ -17,7 +17,7 @@ Hoppscotch and Requesto are the two tools in this comparison series that are bot
 **TL;DR**
 
 - Hoppscotch is browser-first: nothing to install, which is a great start, until an API without permissive CORS headers says no. Requesto's backend makes the requests, so CORS never applies.
-- Requesto stores everything as JSON files with built-in git support. Hoppscotch stores collections in a database (cloud or self-hosted) with JSON export, and in-app team sharing is a paid feature.
+- Requesto stores everything as JSON files with built-in git support. Hoppscotch stores collections in a database (cloud or self-hosted) with JSON export, and in-app team sharing is a paid feature with no git support.
 - Hoppscotch wins on protocols (WebSocket, Socket.IO, MQTT). Requesto wins on what ships free: git UI, mock server, collection runner, CLI, all un-metered.
 
 ## At a glance
@@ -60,19 +60,19 @@ A fair one-line summary: Hoppscotch self-hosting gives you a platform, Requesto 
 
 Hoppscotch's free cloud plan covers a personal workspace with REST, GraphQL and realtime testing, collection runner and environments. The Business plan ($6 per user per month) adds team workspaces, shared collections, published API docs and mocking. Enterprise ($11) adds SSO, SCIM, role-based access and audit logs.
 
-Requesto has no plan structure. Mock server, git UI, collection runner, CLI, environments, GraphQL explorer: all included, all free, because there is no cloud service to fund. The trade is that Requesto also has no hosted services, which the next section covers.
+Requesto has no plan structure. Mock server, git UI, collection runner, CLI, environments, GraphQL explorer: all included, all free, because there is no cloud service to fund. The trade is that Requesto also has no hosted services today, which the next section covers.
 
 ## Sharing and git
 
 In Hoppscotch, collections live in its cloud workspace or in your self-hosted database, and can be exported as JSON. Team sharing happens inside the product on the Business plan. Your requests live in a database, yours or theirs.
 
-In Requesto, sharing means git. The app includes commit, push, pull, branch management and conflict resolution, and a teammate clones the workspace repository and has everything: collections, environments, OAuth configs. Request changes get reviewed in pull requests the same way code does. If git is already how your team works, this is the natural model. If your team is QA or product people who will never touch git, Hoppscotch's in-app sharing (or Postman) will land better.
+In Requesto, sharing means git, the same way you share code. Collections, environments and OAuth configs are plain JSON files in the workspace, so there is nothing to sync: push the workspace to the repo your team already has, and a teammate clones it. No server to run, no logins to hand out, and the rules you already set in git your branch protection, required reviews and decide who can change environment config or a request, the same way they govern code. Request changes get reviewed in pull requests exactly like code changes. If git is already how your team works, this is the natural model. If your team is QA or product people who will never touch git, Hoppscotch's in-app sharing (or Postman) will land better.
 
 ## Protocols
 
 Hoppscotch wins this one, clearly. It covers WebSocket, SSE, Socket.IO and MQTT alongside HTTP and GraphQL, which makes it a strong choice for realtime and IoT work. gRPC is not on its list.
 
-Requesto covers HTTP, GraphQL and SSE. If your APIs are REST or GraphQL, that is everything you need. If you are testing WebSockets or MQTT, it is not, and no amount of nice JSON storage fixes that.
+Requesto covers HTTP, GraphQL and SSE. If your APIs are REST or GraphQL, that is everything you need. If you are testing WebSockets or MQTT, it is not there yet, and no amount of nice JSON storage fixes that.
 
 ## Where Hoppscotch is ahead
 
@@ -84,7 +84,7 @@ Requesto covers HTTP, GraphQL and SSE. If your APIs are REST or GraphQL, that is
 ## Where Requesto is ahead
 
 - CORS never blocks a request, because the browser is not the one sending it.
-- Git-native storage with the git UI included, free.
+- Git-native storage: everything is a plain file in the repo your team already has, with your git policies acting as access control, and the git UI included, free.
 - Mock server included, free, with dynamic CRUD from a dataset.
 - JSON files instead of a database: copy a folder to back up, no infra to babysit.
 - No tiers at all, for anyone, ever.
@@ -120,7 +120,7 @@ The free cloud plan covers a personal workspace. Business costs 6 US dollars per
 
 ### Does Requesto support WebSocket or MQTT like Hoppscotch?
 
-No. Requesto supports HTTP, GraphQL and Server-Sent Events. Hoppscotch supports HTTP, GraphQL, WebSocket, SSE, Socket.IO and MQTT, though not gRPC.
+Not yet. Requesto supports HTTP, GraphQL and Server-Sent Events today; WebSocket support is a natural future addition but is not there at the moment. Hoppscotch supports HTTP, GraphQL, WebSocket, SSE, Socket.IO and MQTT, though not gRPC.
 
 ### Is Requesto or Hoppscotch easier to self-host?
 

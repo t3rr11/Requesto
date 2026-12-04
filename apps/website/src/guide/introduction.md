@@ -73,5 +73,5 @@ Each workspace is its own directory, so different projects stay isolated. Worksp
 
 - [Get Started](/guide/getting-started)
 - [Download](/guide/download)
-- [Compare Requesto](/compare/)
+- [Requesto Alternatives](/alternative/)
 - [GitHub](https://github.com/t3rr11/Requesto)

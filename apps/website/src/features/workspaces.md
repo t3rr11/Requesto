@@ -49,10 +49,10 @@ Click **Add Workspace...** at the bottom of the workspace switcher dropdown (or 
 
 <ThemeImage src="/workspaces/add-workspace-open.png" alt="Add Workspace dialog in Open Folder mode" />
 
-- **New** — create an empty workspace. Requesto creates the folder and its `.requesto/` data directory under `data/workspaces/`.
-- **Open Folder** — register a folder that already contains Requesto data (for example a project repo with a `.requesto/` folder). See below.
-- **Clone from Git** — clone a git repository into `data/workspaces/` and register it as a workspace. See [Git Integration](/features/git).
-- **Import File** — restore a previously exported workspace bundle (`.json`).
+- **New** - Create an empty workspace. Requesto creates the folder and its `.requesto/` data directory under `data/workspaces/`.
+- **Open Folder** - Register a folder that already contains Requesto data (for example a project repo with a `.requesto/` folder). See below.
+- **Clone from Git** - Clone a git repository into `data/workspaces/` and register it as a workspace. See [Git Integration](/features/git).
+- **Import File** - Restore a previously exported workspace bundle (`.json`).
 
 When you add a workspace, Requesto switches to it automatically.
 
@@ -62,16 +62,16 @@ If you've pulled down a project repo that already contains a `.requesto/` folder
 
 1. Open the Add Workspace dialog and choose **Open Folder**
 2. Select the folder (desktop app) or type its path (web/Docker)
-3. Requesto previews what it found — for example *"Requesto workspace found — 3 collections, 2 environments"*
+3. Requesto previews what it found, for example *"Requesto workspace found - 3 collections, 2 environments"*
 4. Click **Add Workspace**
 
 The preview tells you what you're about to open before anything is registered:
 
-- **Requesto workspace found** — the folder contains Requesto data and will be opened as-is
-- **No Requesto data here yet** — the folder is valid, and a new workspace will be created inside it
-- **Directory not found** — the path doesn't exist on the machine running Requesto
+- **Requesto workspace found** - The folder contains Requesto data and will be opened as-is
+- **No Requesto data here yet** - The folder is valid, and a new workspace will be created inside it
+- **Directory not found** - The path doesn't exist on the machine running Requesto
 
-In the desktop app, **Browse…** opens a native folder picker. In the web/Docker version, type the folder path **as seen by the Requesto server** — for Docker, mount the host folder first, e.g. `-v ~/projects/my-api:/workspaces/my-api`, then open `/workspaces/my-api`.
+In the desktop app, **Browse…** opens a native folder picker. In the web/Docker version, type the folder path **as seen by the Requesto server** and for Docker, mount the host folder first, e.g. `-v ~/projects/my-api:/workspaces/my-api`, then open `/workspaces/my-api`.
 
 Older data layouts are migrated to the `.requesto/` layout automatically when opened.
 
@@ -113,4 +113,4 @@ Each workspace stores its data inside a `.requesto/` subdirectory, with one file
 
 Older monolithic files (`collections.json`, `environments.json`, `oauth-configs.json`, `graphql-schemas.json`) are split into this layout automatically the next time the app starts.
 
-The `.requesto/local/` directory holds data that should stay local to your machine. Every workspace gets a `.requesto/.gitignore` automatically (created on workspace creation, clone, git init, and server startup) that excludes the `local/` subdirectory from version control. This means Requesto can safely coexist with an existing git project — only the `.requesto/` folder is added to your repository.
+The `.requesto/local/` directory holds data that should stay local to your machine. Every workspace gets a `.requesto/.gitignore` automatically (created on workspace creation, clone, git init, and server startup) that excludes the `local/` subdirectory from version control. This means Requesto can safely coexist with an existing git project because only the `.requesto/` folder is added to your repository.
