@@ -106,7 +106,6 @@ export default defineConfig({
     nav: [
       { text: 'Home', link: '/' },
       { text: 'Documentation', link: '/guide/introduction' },
-      { text: 'Alternatives', link: '/alternative/' },
       { text: 'Search', link: '/search' },
       { text: 'Download', link: '/guide/download' },
       {
