@@ -35,7 +35,7 @@ Windows SmartScreen may warn about an unrecognized app since the binary isn't co
 
 Open the `.dmg` and drag Requesto to Applications.
 
-Because the app isn't code-signed, Gatekeeper will block the first launch with an *"Apple could not verify…"* prompt. Click **Cancel** (don't choose "Move to Trash", that deletes the app), then allow it:
+Because the app isn't code-signed, Gatekeeper will block the first launch with an *"Apple could not verify…"* prompt. Click **Cancel** (don't choose "Move to Trash"; that deletes the app), then allow it:
 
 1. Open **System Settings → Privacy & Security**
 2. Scroll down to the **Security** section and click **Open Anyway** next to "Requesto.app"

@@ -59,7 +59,7 @@ The variables value must be a JSON object. Arrays and other top-level JSON value
 
 ## Writing a Mutation
 
-Mutations follow the same pattern as queries, they declare an operation, pass data through variables, and select the fields to get back. This example updates a user's name:
+Mutations follow the same pattern as queries: they declare an operation, pass data through variables, and select the fields to get back. This example updates a user's name:
 
 ```graphql
 mutation UpdateUserName($id: ID!, $name: String!) {

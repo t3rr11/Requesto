@@ -52,7 +52,7 @@ If you need any of the above, the linked pages say plainly which competitor does
 
 - Free and open source under the MIT licence. No tiers, no caps, no telemetry.
 - A desktop app for Windows, macOS and Linux, and a web app you can [self-host with Docker](/deployment/docker).
-- Everything version-controlled: collections, environments and OAuth configs are plain JSON files shared by pushing the workspace to the git repo your team already has. No server to run, no logins to hand out, and the policies you already set in git such as your branch protection, required reviews that decide who can change environment config or a request, the same way they govern code.
+- Everything version-controlled: collections, environments and OAuth configs are plain JSON files shared by pushing the workspace to the git repo your team already has. No server to run, no logins to hand out, and the access rules you already have in git apply: branch protection and review requirements decide who can change environment config or a request, exactly as they decide who can change code.
 - A git UI is built in (commit, push, pull, branches, conflict resolution, clone a repo as a new workspace), but it is a convenience, not the model. The terminal works just as well because everything is ordinary files.
 - A [mock server](/mock-server/) with static responses and dynamic CRUD endpoints backed by a dataset for convenience.
 - [OpenAPI v2/v3 import with sync](/features/openapi), so collections stay in step as the spec changes.

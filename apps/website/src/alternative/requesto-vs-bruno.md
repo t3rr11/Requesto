@@ -60,7 +60,7 @@ Requesto runs the same product in two modes: a desktop app, and a web app served
 
 ## Git: the same philosophy, different packaging
 
-Both tools share the same philosophy here, and it is the right one: your collections are plain text files, versioned with git, shared by pushing to the repo your team already has. No server to run, no logins to hand out, and the policies you already set in git such as branch protection, required reviews that decide who can change environment config or a request, the same way they govern code.
+Both tools share the same philosophy here, and it is the right one: your collections are plain text files, versioned with git, shared by pushing to the repo your team already has. No server to run, no logins to hand out, and the access rules you already have in git apply: branch protection and required reviews decide who can change environment config or a request, exactly as they govern code.
 
 The difference is only how much of git lives inside the app. Bruno's free edition keeps collections in public git repositories and includes clone, diff and pull. GUI commit, push, branch management and private git providers sit on paid plans (Pro, $6 per user per month). Nothing stops you using git in a terminal for free, and many Bruno users prefer it that way.
 

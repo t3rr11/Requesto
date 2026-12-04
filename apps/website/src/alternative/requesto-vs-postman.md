@@ -78,7 +78,7 @@ Requesto's [mock server](/mock-server/) runs wherever Requesto runs. Static resp
 
 In Postman, sharing means inviting people to a workspace, which is where the Team plan starts. Native Git helps developers keep collections in a repo, but colleagues who do not live in git still need Postman accounts.
 
-In Requesto, sharing means git, the same way you share code. Collections, environments and OAuth configs are already plain JSON files in the workspace, so there is nothing to sync: push the workspace to the repo your team already has and a teammate pulls it. No server to run, no logins to hand out, and the access rules you already have in git apply, branch protection and review requirements decide who can change environment config or a request, exactly as they decide who can change code.
+In Requesto, sharing means git, the same way you share code. Collections, environments and OAuth configs are already plain JSON files in the workspace, so there is nothing to sync: push the workspace to the repo your team already has and a teammate pulls it. No server to run, no logins to hand out, and the access rules you already have in git apply: branch protection and review requirements decide who can change environment config or a request, exactly as they decide who can change code.
 
 Requesto also ships a git panel (commit, push, pull, branch management, conflict resolution, clone a repo as a new workspace), but that is a convenience, not the argument. The argument is that your API work lives in the same repo, under the same policies, as the code it tests. See [Git Integration](/features/git).
 
