@@ -29,7 +29,7 @@ features:
     details: Isolate projects into separate workspaces, each with their own collections, environments, and OAuth configs. Switch between them instantly.
 
   - title: Git Integration
-    details: Built-in git support for workspaces. Commit, push, pull, and resolve conflicts without leaving the app. Clone repositories as new workspaces.
+    details: Workspaces are separate files your team shares through a git repo, no server, no logins. Commit, push, pull, and resolve conflicts without leaving the app.
 
   - title: Collections & Folders
     details: Organize requests into collections and folders with drag-and-drop. Import and export collections and environments as JSON.

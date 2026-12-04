@@ -51,7 +51,7 @@ Use the same pattern for queries and mutations:
 
 1. Declare a GraphQL variable such as `$id` or `$input` in the operation.
 2. Use that variable in the query or mutation fields.
-3. Assign an environment placeholder such as <code v-pre>{{userId}}</code> in the Variables JSON or enter just enter a regular value.
+3. Assign an environment placeholder such as <code v-pre>{{userId}}</code> in the Variables JSON or enter a regular value.
 
 <ThemeImage src="/graphql/variables.png" alt="GraphQL variables JSON editor" />
 
@@ -59,7 +59,7 @@ The variables value must be a JSON object. Arrays and other top-level JSON value
 
 ## Writing a Mutation
 
-Mutations follow the same pattern as queries — declare an operation, pass data through variables, and select the fields to get back. This example updates a user's name:
+Mutations follow the same pattern as queries: they declare an operation, pass data through variables, and select the fields to get back. This example updates a user's name:
 
 ```graphql
 mutation UpdateUserName($id: ID!, $name: String!) {
@@ -82,7 +82,7 @@ mutation UpdateUserName($id: ID!, $name: String!) {
 Mutations have side effects and must be sent with **GQL POST**. Switching the picker to **GQL GET** disables mutations because GET requests cannot execute them.
 
 ::: tip Build mutations from the schema
-Open the schema explorer, select the **Mutation** root type, and use **Add to mutation** to insert a mutation field with its arguments pre-filled as placeholders — see [Adding Fields from the Documentation](#adding-fields-from-the-documentation).
+Open the schema explorer, select the **Mutation** root type, and use **Add to mutation** to insert a mutation field with its arguments pre-filled as placeholders - See [Adding Fields from the Documentation](#adding-fields-from-the-documentation).
 :::
 
 ## Fetching a Schema

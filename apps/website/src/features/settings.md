@@ -29,7 +29,11 @@ This applies to all of:
 <ThemeImage src="/settings/dialog-warning.png" alt="Settings dialog with the SSL warning visible" />
 
 ::: warning Security
-Disabling certificate verification removes a key security guarantee — a man-in-the-middle could intercept your traffic without you noticing. Only enable this when you trust the network you're connecting to (local development, internal infrastructure, or an isolated test environment).
+Disabling certificate verification removes a key security guarantee which means a man-in-the-middle could intercept your traffic without you noticing. Only enable this when you trust the network you're connecting to (local development, internal infrastructure, or an isolated test environment).
+:::
+
+::: tip
+If you'd like a better long-term option here, open a GitHub issue: I'm open to fixing this properly by reading your local system CAs instead.
 :::
 
 Common reasons to enable this:

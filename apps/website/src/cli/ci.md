@@ -86,7 +86,7 @@ Or skip the indirection and mount a `.env` file: `--var-file` (see [CLI Referenc
 
 ## Option 2: Non-interactive OAuth flows
 
-If your OAuth config uses the **client credentials** grant (a confidential client with a secret) the CLI can fetch and refresh tokens by itself. Provide the secret, which the app stores in the gitignored `local/oauth-secrets.json`, in CI, inject it instead:
+If your OAuth config uses the **client credentials** grant (a confidential client with a secret), the CLI can fetch and refresh tokens by itself. In the app, the secret lives in the gitignored `local/oauth-secrets.json`; in CI, inject it instead:
 
 ```bash
 docker run --rm \

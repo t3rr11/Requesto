@@ -35,7 +35,7 @@ The status view only shows Requesto-owned files (collections, environments, OAut
 
 ## Committing Changes
 
-Click **Commit** in the git panel, enter a commit message, and confirm. Only Requesto-owned files are staged automatically — the `.requesto/` directory (which contains the per-item `collections/`, `environments/`, and `oauth-configs/` folders plus their `order.json` manifest). Your project source code is never touched.
+Click **Commit** in the git panel, enter a commit message, and confirm. Only Requesto-owned files are staged automatically, those being the `.requesto/` directory (which contains the per-item `collections/`, `environments/`, and `oauth-configs/` folders plus their `order.json` manifest). Your project source code is never touched.
 
 **Push** always targets the `origin` remote. If you push with uncommitted changes and no new commits, Requesto prompts you for a commit message first so you can commit and push in one step.
 
@@ -49,10 +49,10 @@ The **Branches** section of the git panel lists all local branches. The currentl
 
 <ThemeImage src="/git/branches-panel.png" alt="Git branches panel" />
 
-- **Checkout** — click a branch name to switch to it. Requesto will reload your collections and environments from the new branch.
-- **Create** — click the **+** button to create a new branch from the current HEAD. You can also right-click any branch and choose **New branch from here** to branch from a specific point.
-- **Rename** — right-click a branch and choose **Rename**.
-- **Delete** — right-click a branch and choose **Delete**. The active branch cannot be deleted.
+- **Checkout** - Click a branch name to switch to it. Requesto will reload your collections and environments from the new branch.
+- **Create** - Click the **+** button to create a new branch from the current HEAD. You can also right-click any branch and choose **New branch from here** to branch from a specific point.
+- **Rename** - Right-click a branch and choose **Rename**.
+- **Delete** - Right-click a branch and choose **Delete**. The active branch cannot be deleted.
 
 ::: warning
 Switching branches requires a clean working directory. Commit or discard any pending changes before checking out a different branch.
@@ -89,7 +89,7 @@ The git panel lists configured remotes. You can add a new remote by providing a 
 | `.requesto/local/history.json` | No | Local request history |
 | `.requesto/local/oauth-secrets.json` | No | Contains client secrets |
 
-Workspace data is stored inside the `.requesto/` subdirectory of your workspace folder. A `.requesto/.gitignore` file is created automatically when you initialize or clone a repository — it excludes the `local/` subdirectory so that sensitive data and request history stay on your machine.
+Workspace data is stored inside the `.requesto/` subdirectory of your workspace folder. A `.requesto/.gitignore` file is created automatically when you initialize or clone a repository and it excludes the `local/` subdirectory so that sensitive data and request history stay on your machine.
 
 This layout is designed to work inside existing git projects. You can point Requesto at a directory that already has source code; only the `.requesto/` folder will be touched.
 

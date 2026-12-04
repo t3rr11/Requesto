@@ -34,7 +34,7 @@ test('response has an id field', () => {
 
 All tests in the script are run. A test passes if it throws no errors; it fails if an assertion throws.
 
-> More examples — status checks, body inspection, timing, and saving values for later requests — are in the [Examples](#examples) section below, after the API reference.
+> More examples - Status checks, body inspection, timing, and saving values for later requests are in the [Examples](#examples) section below, after the API reference.
 
 ## `test(name, fn)`
 

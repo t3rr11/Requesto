@@ -43,7 +43,7 @@ export default defineConfig({
     ['meta', { property: 'og:image', content: `${SITE_URL}/og-image.png` }],
     ['meta', { property: 'og:image:width', content: '1200' }],
     ['meta', { property: 'og:image:height', content: '630' }],
-    ['meta', { property: 'og:image:alt', content: 'Requesto — self-hosted API client' }],
+    ['meta', { property: 'og:image:alt', content: 'Requesto - self-hosted API client' }],
     // Twitter Card
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'twitter:image', content: `${SITE_URL}/og-image.png` }],
@@ -173,6 +173,16 @@ export default defineConfig({
       {
         text: 'Security',
         items: [{ text: 'Security', link: '/security' }],
+      },
+      {
+        text: 'Alternatives',
+        items: [
+          { text: 'Requesto Alternatives', link: '/alternative/' },
+          { text: 'Requesto vs Postman', link: '/alternative/requesto-vs-postman' },
+          { text: 'Requesto vs Bruno', link: '/alternative/requesto-vs-bruno' },
+          { text: 'Requesto vs Hoppscotch', link: '/alternative/requesto-vs-hoppscotch' },
+          { text: 'Requesto vs Insomnia', link: '/alternative/requesto-vs-insomnia' },
+        ],
       },
     ],
 
