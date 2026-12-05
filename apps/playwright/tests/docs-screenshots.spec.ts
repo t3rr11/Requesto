@@ -1266,3 +1266,90 @@ test.describe('Mock Server', () => {
     await takeDocScreenshot('mock-server', 'request-log');
   });
 });
+
+// ---------------------------------------------------------------------------
+// Guides — screenshots for /guide pages
+// ---------------------------------------------------------------------------
+test.describe('Guide screenshots', () => {
+  test.beforeAll(() => {
+    resetData();
+  });
+
+  test('anatomy of the response panel', async ({ appPage, takeDocScreenshot }) => {
+    await appPage.getByLabel('New tab').click();
+    const urlInput = appPage.getByPlaceholder('Enter request url');
+    await urlInput.fill('{{baseUrl}}/users/1');
+
+    await appPage.getByRole('button', { name: 'Send' }).click();
+
+    const statusBadge = appPage.getByText('200 OK').first();
+    await expect(statusBadge).toBeVisible({ timeout: 15_000 });
+    await expect(appPage.getByText('Leanne Graham').first()).toBeVisible({ timeout: 5_000 });
+
+    await waitForResponseBody(appPage, 'Leanne Graham');
+
+    await takeDocScreenshot('api-basics', 'anatomy-of-a-response');
+
+    // Open the response Headers tab for the headers screenshot.
+    // The request panel has a Headers tab too, so take the last one (response panel).
+    await appPage.getByRole('button', { name: 'Headers' }).last().click();
+    await appPage.waitForTimeout(400);
+
+    await takeDocScreenshot('api-basics', 'response-headers');
+  });
+
+  test('collection variables in a test script', async ({ appPage, takeDocScreenshot }) => {
+    await appPage.getByText('GitHub API').click();
+    await appPage.getByText('Get User').click();
+
+    // Point the request at a page size parameter backed by the collection
+    // variable, so the editor content and the URL bar tell the same story.
+    const urlInput = appPage.getByPlaceholder('Enter request url');
+    await urlInput.fill('https://api.github.com/users/octocat?per_page={{defaultPerPage}}');
+
+    await appPage.getByRole('tab', { name: /^Tests/ }).click();
+
+    const editor = appPage.locator('.monaco-editor').first();
+    await editor.waitFor({ state: 'visible', timeout: 10_000 });
+    await editor.click();
+    await appPage.keyboard.press('Control+a');
+    await appPage.keyboard.press('Backspace');
+    await appPage.keyboard.insertText(
+      "// defaultPerPage is a Number variable on the collection (value 30)\ntest('the page size matches the collection default', () => {\n  expect(request.params.per_page).toBe(String(collection.get('defaultPerPage')));\n});"
+    );
+    await expect(editor).toContainText("collection.get('defaultPerPage')", { timeout: 10_000 });
+    // Normalise indentation: Monaco auto-indent can over-indent lines inserted
+    // as one block, so run Format Document before capturing.
+    await appPage.keyboard.press('Shift+Alt+F');
+    await appPage.waitForTimeout(800);
+
+    await takeDocScreenshot('writing-tests', 'collection-variables');
+  });
+
+  test('chaining a token between requests', async ({ appPage, takeDocScreenshot }) => {
+    // A login-style request in a new tab; the script shows the chaining pattern
+    await appPage.getByLabel('New tab').click();
+
+    await appPage.getByLabel('Request method or type').selectOption('POST');
+    const urlInput = appPage.getByPlaceholder('Enter request url');
+    await urlInput.fill('{{baseUrl}}/auth/login');
+
+    await appPage.getByRole('tab', { name: /^Tests/ }).click();
+
+    const editor = appPage.locator('.monaco-editor').first();
+    await editor.waitFor({ state: 'visible', timeout: 10_000 });
+    await editor.click();
+    await appPage.keyboard.press('Control+a');
+    await appPage.keyboard.press('Backspace');
+    await appPage.keyboard.insertText(
+      "// A login request whose response body carries the token\ntest('capture the token for later requests', () => {\n  const data = response.json();\n  environment.set('authToken', data.token);\n});"
+    );
+    await expect(editor).toContainText("environment.set('authToken'", { timeout: 10_000 });
+    // Normalise indentation: Monaco auto-indent can over-indent lines inserted
+    // as one block, so run Format Document before capturing.
+    await appPage.keyboard.press('Shift+Alt+F');
+    await appPage.waitForTimeout(800);
+
+    await takeDocScreenshot('writing-tests', 'chaining-values');
+  });
+});

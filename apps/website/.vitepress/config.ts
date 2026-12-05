@@ -18,7 +18,7 @@ const SITE_URL = 'https://requesto.com.au';
 // Landing page for each documentation section. Used in the nav dropdown.
 const SECTIONS = [
   { text: 'Introduction', link: '/guide/introduction' },
-  { text: 'Guides', link: '/guide/what-is-an-api-test-client' },
+  { text: 'Guides', link: '/guide/api-testing-basics' },
   { text: 'Features', link: '/features/' },
   { text: 'Deployment', link: '/deployment/docker' },
   { text: 'CLI & CI', link: '/cli/' },
@@ -144,7 +144,6 @@ export default defineConfig({
         text: 'Guides',
         collapsed: true,
         items: [
-          { text: 'What is an API test client?', link: '/guide/what-is-an-api-test-client' },
           { text: 'New to API testing?', link: '/guide/api-testing-basics' },
           { text: 'Writing effective tests', link: '/guide/writing-effective-tests' },
           { text: 'Automating tests with the Collection Runner', link: '/guide/automating-with-the-runner' },
