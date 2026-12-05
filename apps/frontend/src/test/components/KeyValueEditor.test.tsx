@@ -38,7 +38,7 @@ describe('KeyValueEditor', () => {
     const user = userEvent.setup();
     const onItemsChange = vi.fn();
     render(<KeyValueEditor items={sampleRows} onItemsChange={onItemsChange} />);
-    const deleteButtons = screen.getAllByTitle('Delete row');
+    const deleteButtons = screen.getAllByRole('button', { name: 'Delete row' });
     await user.click(deleteButtons[0]);
     expect(onItemsChange).toHaveBeenCalledWith([sampleRows[1]]);
   });

@@ -53,7 +53,9 @@ export function Header() {
             variant="icon"
             size="md"
             className="text-white hover:bg-blue-500! dark:hover:bg-gray-700! hover:text-white!"
-            title={isSidebarOpen ? 'Hide Sidebar' : 'Show Sidebar'}
+            aria-label={isSidebarOpen ? 'Hide Sidebar' : 'Show Sidebar'}
+            data-tooltip-id="app-tooltip"
+            data-tooltip-content={isSidebarOpen ? 'Hide Sidebar' : 'Show Sidebar'}
           >
             <PanelLeftClose className={`w-5 h-5 ${isSidebarOpen ? '' : 'rotate-180'}`} />
           </Button>
@@ -83,7 +85,6 @@ export function Header() {
             onClick={() => navigate('/')}
             variant="ghost"
             size="sm"
-            title={mockViewOpen ? 'Back to Collections' : 'Collections'}
             className={`flex items-center gap-1.5 text-white hover:bg-blue-500! dark:hover:bg-gray-700! hover:text-white! px-3 ${!mockViewOpen ? 'bg-blue-500! dark:bg-gray-700!' : ''}`}
           >
             <FolderOpen className="w-4 h-4 shrink-0" />
@@ -93,7 +94,6 @@ export function Header() {
             onClick={() => navigate('/mock')}
             variant="ghost"
             size="sm"
-            title={mockViewOpen ? 'Mock Server' : 'Go to Mock Server'}
             className={`flex items-center gap-1.5 text-white hover:bg-blue-500! dark:hover:bg-gray-700! hover:text-white! px-3 ${mockViewOpen ? 'bg-blue-500! dark:bg-gray-700!' : ''}`}
           >
             <Server className="w-4 h-4 shrink-0" />
@@ -107,7 +107,8 @@ export function Header() {
               onClick={() => setUpdateDialogOpen(true)}
               variant="ghost"
               size="sm"
-              title="Update available"
+              data-tooltip-id="app-tooltip"
+              data-tooltip-content="Update available"
               className="flex items-center gap-1.5 text-white hover:bg-blue-500! dark:hover:bg-gray-700! hover:text-white! px-2"
             >
               <ArrowDownToLine className="w-4 h-4 shrink-0" />
@@ -118,7 +119,9 @@ export function Header() {
             onClick={helpDialog.open}
             variant="icon"
             size="sm"
-            title="Help"
+            aria-label="Help"
+            data-tooltip-id="app-tooltip"
+            data-tooltip-content="Help"
             className="text-white hover:bg-blue-500! dark:hover:bg-gray-700! hover:text-white!"
           >
             <HelpCircle className="w-5 h-5" />
@@ -127,7 +130,9 @@ export function Header() {
             onClick={toggleTheme}
             variant="icon"
             size="sm"
-            title={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            aria-label={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            data-tooltip-id="app-tooltip"
+            data-tooltip-content={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             className="text-white hover:bg-blue-500! dark:hover:bg-gray-700! hover:text-white!"
           >
             {isDarkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
@@ -136,7 +141,9 @@ export function Header() {
             onClick={togglePanelLayout}
             variant="icon"
             size="sm"
-            title={panelLayout === 'horizontal' ? 'Switch to Vertical Layout' : 'Switch to Horizontal Layout'}
+            aria-label={panelLayout === 'horizontal' ? 'Switch to Vertical Layout' : 'Switch to Horizontal Layout'}
+            data-tooltip-id="app-tooltip"
+            data-tooltip-content={panelLayout === 'horizontal' ? 'Switch to Vertical Layout' : 'Switch to Horizontal Layout'}
             className="text-white hover:bg-blue-500! dark:hover:bg-gray-700! hover:text-white!"
           >
             {panelLayout === 'horizontal' ? <Rows2 className="w-5 h-5" /> : <Columns2 className="w-5 h-5" />}
@@ -145,7 +152,9 @@ export function Header() {
             onClick={() => openSettings()}
             variant="icon"
             size="sm"
-            title="Settings"
+            aria-label="Settings"
+            data-tooltip-id="app-tooltip"
+            data-tooltip-content="Settings"
             className="text-white hover:bg-blue-500! dark:hover:bg-gray-700! hover:text-white!"
           >
             <SettingsIcon className="w-5 h-5" />

@@ -133,7 +133,8 @@ function RelativeTime({ timestamp }: { timestamp: number }) {
   return (
     <span
       className="text-gray-600 dark:text-gray-700 text-xs whitespace-nowrap"
-      title={new Date(timestamp).toLocaleString()}
+      data-tooltip-id="app-tooltip"
+      data-tooltip-content={new Date(timestamp).toLocaleString()}
     >
       {formatRelativeTime(timestamp)}
     </span>
@@ -190,7 +191,9 @@ export function ConsolePanel({
       }}
       variant="icon"
       size="sm"
-      title="Copy"
+      aria-label="Copy"
+      data-tooltip-id="app-tooltip"
+      data-tooltip-content="Copy"
       className="text-gray-500 dark:text-gray-600 hover:text-gray-300 dark:hover:text-gray-400"
     >
       {copiedStates[key] ? <Check className="w-3 h-3 text-green-400" /> : <Copy className="w-3 h-3" />}
@@ -232,7 +235,8 @@ export function ConsolePanel({
                   className={
                     isAuth ? 'text-yellow-200 truncate max-w-64' : 'text-gray-300 dark:text-gray-400'
                   }
-                  title={value}
+                  data-tooltip-id="app-tooltip"
+                  data-tooltip-content={value}
                 >
                   {isAuth && value.length > 60 ? value.slice(0, 60) + '…' : value}
                 </span>
@@ -493,7 +497,9 @@ export function ConsolePanel({
             }}
             variant="icon"
             size="sm"
-            title="Clear console"
+            aria-label="Clear console"
+            data-tooltip-id="app-tooltip"
+            data-tooltip-content="Clear console"
             className="text-gray-400 hover:text-white"
           >
             <Trash2 className="w-4 h-4" />
@@ -505,7 +511,9 @@ export function ConsolePanel({
             }}
             variant="icon"
             size="sm"
-            title="Close console"
+            aria-label="Close console"
+            data-tooltip-id="app-tooltip"
+            data-tooltip-content="Close console"
             className="text-gray-400 hover:text-white"
           >
             <X className="w-4 h-4" />

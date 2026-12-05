@@ -85,7 +85,7 @@ describe('WorkspaceSwitcher', () => {
 
     // Click on the active workspace in the dropdown list
     const workspaceButtons = screen.getAllByRole('button');
-    const defaultButton = workspaceButtons.find(b => b.textContent?.includes('Default') && b !== screen.getByTitle('Default'));
+    const defaultButton = workspaceButtons.find(b => b.textContent?.includes('Default') && b !== screen.getByTestId('workspace-switcher'));
     if (defaultButton) await user.click(defaultButton);
 
     expect(mockSwitchWorkspace).not.toHaveBeenCalled();

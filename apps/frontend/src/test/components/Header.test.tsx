@@ -92,14 +92,14 @@ describe('Header', () => {
 
   it('toggles sidebar on button click', () => {
     renderHeader();
-    const sidebarBtn = screen.getByTitle('Hide Sidebar');
+    const sidebarBtn = screen.getByRole('button', { name: 'Hide Sidebar' });
     fireEvent.click(sidebarBtn);
     expect(mockToggleSidebar).toHaveBeenCalledOnce();
   });
 
   it('toggles theme on button click', () => {
     renderHeader();
-    const themeBtn = screen.getByTitle('Switch to Dark Mode');
+    const themeBtn = screen.getByRole('button', { name: 'Switch to Dark Mode' });
     fireEvent.click(themeBtn);
     expect(mockToggleTheme).toHaveBeenCalledOnce();
   });
@@ -111,21 +111,21 @@ describe('Header', () => {
 
   it('toggles panel layout on button click', () => {
     renderHeader();
-    const layoutBtn = screen.getByTitle('Switch to Horizontal Layout');
+    const layoutBtn = screen.getByRole('button', { name: 'Switch to Horizontal Layout' });
     fireEvent.click(layoutBtn);
     expect(mockTogglePanelLayout).toHaveBeenCalledOnce();
   });
 
   it('opens help dialog', () => {
     renderHeader();
-    const helpBtn = screen.getByTitle('Help');
+    const helpBtn = screen.getByRole('button', { name: 'Help' });
     fireEvent.click(helpBtn);
     expect(screen.getByText('Keyboard Shortcuts')).toBeInTheDocument();
   });
 
   it('opens settings dialog on the general tab', () => {
     renderHeader();
-    const settingsBtn = screen.getByTitle('Settings');
+    const settingsBtn = screen.getByRole('button', { name: 'Settings' });
     fireEvent.click(settingsBtn);
     expect(mockOpenSettings).toHaveBeenCalledOnce();
   });

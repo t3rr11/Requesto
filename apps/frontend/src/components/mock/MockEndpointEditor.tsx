@@ -216,7 +216,8 @@ export function MockEndpointEditor({ endpoint }: Readonly<MockEndpointEditorProp
           <div className="flex items-center w-full rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 focus-within:ring-1 focus-within:ring-blue-500">
             <span
               className={`pl-2 py-1.5 text-sm font-mono bg-transparent border-none text-gray-500 dark:text-gray-400 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none select-none shrink-0`}
-              title="Mock server base URL"
+              data-tooltip-id="app-tooltip"
+              data-tooltip-content="Mock server base URL"
             >
               {serverUrl}
             </span>
@@ -242,7 +243,8 @@ export function MockEndpointEditor({ endpoint }: Readonly<MockEndpointEditorProp
                 key={method}
                 type="button"
                 onClick={() => handleAddMethod(method)}
-                title={`Add ${method}`}
+                data-tooltip-id="app-tooltip"
+                data-tooltip-content={`Add ${method}`}
                 className="shrink-0 flex items-center gap-1 px-2 py-2 text-xs text-gray-400 dark:text-gray-500 hover:text-blue-600 dark:hover:text-blue-400"
               >
                 <Plus className="w-3 h-3" />
@@ -255,7 +257,9 @@ export function MockEndpointEditor({ endpoint }: Readonly<MockEndpointEditorProp
                   onClick={() => handleRemoveMethod(activeMethod)}
                   variant="icon"
                   size="sm"
-                  title={`Remove ${activeMethod}`}
+                  aria-label={`Remove ${activeMethod}`}
+                  data-tooltip-id="app-tooltip"
+                  data-tooltip-content={`Remove ${activeMethod}`}
                   className="text-gray-400 dark:text-gray-500 hover:text-red-600 dark:hover:text-red-400"
                 >
                   <Trash2 className="w-4 h-4" />

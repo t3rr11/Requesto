@@ -269,7 +269,9 @@ export function FolderItem({
             onClick={e => { e.stopPropagation(); onCreateFolder(collection.id, folder.id); }}
             variant="icon"
             size="sm"
-            title="New Subfolder"
+            aria-label="New Subfolder"
+            data-tooltip-id="app-tooltip"
+            data-tooltip-content="New Subfolder"
             className="hover:bg-gray-200 dark:hover:bg-gray-700"
           >
             <FolderPlus className="w-3 h-3" />
@@ -278,7 +280,9 @@ export function FolderItem({
             onClick={e => handleDeleteFolder(collection.id, folder.id, e)}
             variant="icon"
             size="sm"
-            title="Delete Folder"
+            aria-label="Delete Folder"
+            data-tooltip-id="app-tooltip"
+            data-tooltip-content="Delete Folder"
             className="hover:bg-gray-200 dark:hover:bg-gray-700"
           >
             <Trash2 className="w-3 h-3" />

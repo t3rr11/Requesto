@@ -27,7 +27,8 @@ function RouteRow({ method, byId, description, base }: Readonly<RouteDefinition 
       </span>
       <code
         className="font-mono text-xs text-gray-700 dark:text-gray-200 truncate min-w-0"
-        title={byId ? `${base}/{id}` : base}
+        data-tooltip-id="app-tooltip"
+        data-tooltip-content={byId ? `${base}/{id}` : base}
       >
         {base}
         {byId && <span className="text-orange-600 dark:text-orange-400">/{'{id}'}</span>}

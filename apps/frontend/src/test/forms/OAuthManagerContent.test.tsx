@@ -135,7 +135,7 @@ describe('OAuthManagerContent', () => {
   it('opens the wizard as a modal when adding a config', async () => {
     render(<OAuthManagerContent active />);
 
-    fireEvent.click(screen.getByTitle('New Config'));
+    fireEvent.click(screen.getByRole('button', { name: 'New Config' }));
     expect(await screen.findByText('New OAuth Configuration')).toBeInTheDocument();
   });
 

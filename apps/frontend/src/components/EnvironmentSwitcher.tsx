@@ -65,7 +65,9 @@ export function EnvironmentSwitcher() {
         onClick={() => setIsOpen(!isOpen)}
         data-testid="environment-switcher"
         className="flex items-center gap-1.5 px-2 py-1 rounded-md text-sm font-medium transition-colors max-w-45 text-white/90 dark:text-gray-300 hover:bg-white/15 dark:hover:bg-gray-700"
-        title={activeEnv ? `Environment: ${activeEnv.name}` : 'Select environment'}
+        aria-label={activeEnv ? `Environment: ${activeEnv.name}` : 'Select environment'}
+        data-tooltip-id="app-tooltip"
+        data-tooltip-content={activeEnv ? `Environment: ${activeEnv.name}` : 'Select environment'}
       >
         <Braces className="w-3.5 h-3.5 shrink-0" />
         <span className={`truncate ${activeEnv ? '' : 'italic text-white/60 dark:text-gray-500'}`}>

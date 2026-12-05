@@ -146,10 +146,10 @@ export function EnvironmentList({
 
   const headerActions = (
     <div className="flex items-center gap-1">
-      <Button onClick={handleImport} variant="icon" size="sm" title="Import Environment">
+      <Button onClick={handleImport} variant="icon" size="sm" aria-label="Import Environment" data-tooltip-id="app-tooltip" data-tooltip-content="Import Environment">
         <Upload className="w-4 h-4" />
       </Button>
-      <Button onClick={onAdd} variant="icon" size="sm" title="New Environment">
+      <Button onClick={onAdd} variant="icon" size="sm" aria-label="New Environment" data-tooltip-id="app-tooltip" data-tooltip-content="New Environment">
         <Plus className="w-4 h-4" />
       </Button>
     </div>

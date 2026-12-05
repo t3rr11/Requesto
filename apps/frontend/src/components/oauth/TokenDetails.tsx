@@ -75,7 +75,7 @@ function CopyButton({ text }: { text: string }) {
   };
 
   return (
-    <Button variant="icon" size="sm" title="Copy raw token" onClick={handleCopy}>
+    <Button variant="icon" size="sm" aria-label="Copy raw token" data-tooltip-id="app-tooltip" data-tooltip-content="Copy raw token" onClick={handleCopy}>
       {copied ? <Check className="w-3.5 h-3.5 text-green-500" /> : <Copy className="w-3.5 h-3.5" />}
     </Button>
   );
@@ -100,7 +100,7 @@ function JwtClaimsView({ token }: { token: string }) {
               </td>
               <td className="px-3 py-1.5">
                 <code
-                  title={hasHover ? parsed : undefined}
+                  {...(hasHover ? { 'data-tooltip-id': 'app-tooltip', 'data-tooltip-content': parsed } : {})}
                   className={`text-xs font-mono text-gray-700 dark:text-gray-300 break-all whitespace-pre-wrap ${
                     hasHover ? 'underline decoration-dotted decoration-gray-400 dark:decoration-gray-500 cursor-help' : ''
                   }`}
@@ -196,7 +196,8 @@ function TokenBody({
           variant="ghost"
           size="sm"
           className="ml-auto"
-          title="Fetch current tokens again"
+          data-tooltip-id="app-tooltip"
+          data-tooltip-content="Fetch current tokens again"
           onClick={onRetry}
         >
           <RefreshCw className="w-3.5 h-3.5" />

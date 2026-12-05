@@ -89,10 +89,10 @@ describe('TokenDetails', () => {
     const accessClaims = screen.getAllByTestId('jwt-claims')[0];
     // Epoch exp: raw plain number in the cell, converted ISO date on hover
     const expCell = screen.getByText('1893456000');
-    expect(expCell.getAttribute('title')).toMatch(/^2030-01-01T00:00:00\.000Z/);
+    expect(expCell.getAttribute('data-tooltip-content')).toMatch(/^2030-01-01T00:00:00\.000Z/);
     // Non-date claims (even strings and objects) get no tooltip — the only
     // hovered element in the claims table is the exp cell
-    expect(expCell).toBe(accessClaims.querySelector('code[title]'));
+    expect(expCell).toBe(accessClaims.querySelector('code[data-tooltip-content]'));
     expect(accessClaims.textContent).toContain('"https://issuer.example.com"');
   });
 
@@ -108,9 +108,9 @@ describe('TokenDetails', () => {
     render(<TokenDetails configId="config-1" />);
 
     await waitFor(() => {
-      expect(screen.getAllByTitle('Copy raw token').length).toBe(3);
+      expect(screen.getAllByRole('button', { name: 'Copy raw token' }).length).toBe(3);
     });
-    fireEvent.click(screen.getAllByTitle('Copy raw token')[0]);
+    fireEvent.click(screen.getAllByRole('button', { name: 'Copy raw token' })[0]);
     await waitFor(() => {
       expect(writeText).toHaveBeenCalledWith(jwtAccessToken);
     });

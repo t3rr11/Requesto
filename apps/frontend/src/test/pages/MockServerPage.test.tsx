@@ -94,7 +94,7 @@ describe('MockServerPage', () => {
     renderPage();
 
     expect(screen.getByText('http://localhost:4748')).toBeInTheDocument();
-    expect(screen.getByTitle('Copy endpoint URL')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Copy endpoint URL' })).toBeInTheDocument();
   });
 
   it('loads endpoints and selects one for editing', async () => {

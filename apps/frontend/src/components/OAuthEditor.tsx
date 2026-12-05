@@ -146,7 +146,7 @@ export function OAuthEditor({ auth, onAuthChange, disabled = false }: OAuthEdito
                 New
               </Button>
             )}
-            <Button type="button" onClick={() => openSettings('oauth-configs')} variant="ghost" size="sm" disabled={disabled || isAuthenticating} className="gap-1" title="Manage OAuth Configurations">
+            <Button type="button" onClick={() => openSettings('oauth-configs')} variant="ghost" size="sm" disabled={disabled || isAuthenticating} className="gap-1" data-tooltip-id="app-tooltip" data-tooltip-content="Manage OAuth Configurations">
               <Settings size={14} />
               Manage
             </Button>
@@ -199,7 +199,9 @@ export function OAuthEditor({ auth, onAuthChange, disabled = false }: OAuthEdito
               variant="icon"
               size="sm"
               className="p-1.5"
-              title="Edit configuration"
+              aria-label="Edit configuration"
+              data-tooltip-id="app-tooltip"
+              data-tooltip-content="Edit configuration"
               disabled={disabled || isAuthenticating}
             >
               <Settings size={16} />

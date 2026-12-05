@@ -88,7 +88,7 @@ describe('ConsolePanel', () => {
     const user = userEvent.setup();
     const onClear = vi.fn();
     render(<ConsolePanel {...defaultProps} onClear={onClear} />);
-    await user.click(screen.getByTitle('Clear console'));
+    await user.click(screen.getByRole('button', { name: 'Clear console' }));
     expect(onClear).toHaveBeenCalled();
   });
 
@@ -96,7 +96,7 @@ describe('ConsolePanel', () => {
     const user = userEvent.setup();
     const onToggle = vi.fn();
     render(<ConsolePanel {...defaultProps} onToggle={onToggle} />);
-    await user.click(screen.getByTitle('Close console'));
+    await user.click(screen.getByRole('button', { name: 'Close console' }));
     expect(onToggle).toHaveBeenCalled();
   });
 

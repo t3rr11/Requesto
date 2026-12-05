@@ -208,7 +208,7 @@ describe('DocsDialog', () => {
   it('keeps Save disabled until a document actually changes, then saves and exits', async () => {
     render(<DocsDialog isOpen onClose={() => {}} initialNodeId="c1" />);
 
-    fireEvent.click(screen.getByTitle('Edit documentation'));
+    fireEvent.click(screen.getByRole('button', { name: 'Edit documentation' }));
     expect(screen.getAllByLabelText('Documentation editor').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('No changes yet')).toBeInTheDocument();
     const saveButton = screen.getByRole('button', { name: 'Save' });
@@ -237,7 +237,7 @@ describe('DocsDialog', () => {
   it('exits without touching the store when Cancel is clicked in edit mode', () => {
     render(<DocsDialog isOpen onClose={() => {}} initialNodeId="c1" />);
 
-    fireEvent.click(screen.getByTitle('Edit documentation'));
+    fireEvent.click(screen.getByRole('button', { name: 'Edit documentation' }));
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
 
     expect(screen.getByText('Nested documentation.')).toBeInTheDocument();
@@ -249,7 +249,7 @@ describe('DocsDialog', () => {
     const handleOnClose = vi.fn();
     render(<DocsDialog isOpen onClose={handleOnClose} initialNodeId="c1" />);
 
-    fireEvent.click(screen.getByTitle('Edit documentation'));
+    fireEvent.click(screen.getByRole('button', { name: 'Edit documentation' }));
     fireEvent.click(screen.getByRole('button', { name: 'Close' }));
 
     expect(screen.queryByText('Discard unsaved changes?')).not.toBeInTheDocument();
@@ -261,7 +261,7 @@ describe('DocsDialog', () => {
     const handleOnClose = vi.fn();
     render(<DocsDialog isOpen onClose={handleOnClose} initialNodeId="c1" />);
 
-    fireEvent.click(screen.getByTitle('Edit documentation'));
+    fireEvent.click(screen.getByRole('button', { name: 'Edit documentation' }));
     const editors = screen.getAllByLabelText('Documentation editor');
     fireEvent.change(editors[0], {
       target: { value: '# Payments guide\n\nHow the collection fits together. CHANGED' },
@@ -282,7 +282,7 @@ describe('DocsDialog', () => {
     render(<DocsDialog isOpen onClose={() => {}} />);
 
     expect(screen.getByText('No documentation yet')).toBeInTheDocument();
-    expect(screen.queryByTitle('Edit documentation')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Edit documentation' })).not.toBeInTheDocument();
     // Restore shared fixture state for any later tests.
     mocks.collections.push(collections[0]);
   });

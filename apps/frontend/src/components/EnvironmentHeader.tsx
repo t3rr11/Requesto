@@ -115,7 +115,7 @@ export function EnvironmentHeader({
   return (
     <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
       <div className="flex items-center gap-3 flex-1 min-w-0">
-        <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 truncate" title={environment.name}>
+        <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 truncate" data-tooltip-id="app-tooltip" data-tooltip-content={environment.name}>
           {environment.name}
         </h2>
 

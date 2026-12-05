@@ -142,8 +142,8 @@ describe('GitStatusBar', () => {
     } as any);
 
     render(<GitStatusBar onTogglePanel={mockOnTogglePanel} />);
-    expect(screen.getByTitle('Pull')).toBeInTheDocument();
-    expect(screen.getByTitle('Push')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Pull' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Push' })).toBeInTheDocument();
   });
 
   it('shows no-remote indicator when no remotes configured', () => {
@@ -158,7 +158,7 @@ describe('GitStatusBar', () => {
     render(<GitStatusBar onTogglePanel={mockOnTogglePanel} />);
 
     // No push/pull buttons when no remote
-    expect(screen.queryByTitle('Pull')).not.toBeInTheDocument();
-    expect(screen.queryByTitle('Push')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Pull' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Push' })).not.toBeInTheDocument();
   });
 });

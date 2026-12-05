@@ -119,7 +119,7 @@ export function WorkspaceManagerDialog({ isOpen, onClose, onAddWorkspace }: Work
                       {workspace.name}
                     </span>
                     {workspace.isGitRepo && (
-                      <span title="Git repository">
+                      <span data-tooltip-id="app-tooltip" data-tooltip-content="Git repository">
                         <GitBranch className="w-3.5 h-3.5 text-gray-400 dark:text-gray-500 shrink-0" />
                       </span>
                     )}
@@ -134,7 +134,9 @@ export function WorkspaceManagerDialog({ isOpen, onClose, onAddWorkspace }: Work
                   <Button
                     variant="icon"
                     size="sm"
-                    title="Export"
+                    aria-label="Export"
+                    data-tooltip-id="app-tooltip"
+                    data-tooltip-content="Export"
                     onClick={e => {
                       e.stopPropagation();
                       handleExport(workspace);
@@ -145,7 +147,9 @@ export function WorkspaceManagerDialog({ isOpen, onClose, onAddWorkspace }: Work
                   <Button
                     variant="icon"
                     size="sm"
-                    title="Rename"
+                    aria-label="Rename"
+                    data-tooltip-id="app-tooltip"
+                    data-tooltip-content="Rename"
                     onClick={e => {
                       e.stopPropagation();
                       handleStartRename(workspace);
@@ -156,7 +160,9 @@ export function WorkspaceManagerDialog({ isOpen, onClose, onAddWorkspace }: Work
                   <Button
                     variant="icon"
                     size="sm"
-                    title="Delete"
+                    aria-label="Delete"
+                    data-tooltip-id="app-tooltip"
+                    data-tooltip-content="Delete"
                     onClick={e => {
                       e.stopPropagation();
                       handleDelete(workspace);

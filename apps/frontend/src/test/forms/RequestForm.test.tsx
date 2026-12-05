@@ -299,12 +299,12 @@ describe('RequestForm', () => {
     expect(screen.queryByRole('combobox', { name: 'GraphQL transport' })).not.toBeInTheDocument();
     await user.type(screen.getByTestId('variable-aware-input'), 'https://api.example.com/graphql');
 
-    // Tooltips render on hover; only one is mounted at a time.
+    // Tooltips render on hover (after the show delay); only one is mounted at a time.
     await user.hover(screen.getByLabelText('Fetch GraphQL schema'));
-    expect(screen.getByRole('tooltip', { name: 'Fetch schema for IntelliSense' })).toBeInTheDocument();
+    expect(await screen.findByRole('tooltip', { name: 'Fetch schema for IntelliSense' })).toBeInTheDocument();
 
     await user.hover(screen.getByLabelText('View GraphQL schema'));
-    expect(screen.getByRole('tooltip', { name: 'Browse schema documentation' })).toBeInTheDocument();
+    expect(await screen.findByRole('tooltip', { name: 'Browse schema documentation' })).toBeInTheDocument();
 
     await user.click(screen.getByLabelText('Fetch GraphQL schema'));
     await vi.waitFor(() => expect(onFetchGraphQLSchema).toHaveBeenCalledOnce());

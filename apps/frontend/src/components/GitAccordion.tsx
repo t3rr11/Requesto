@@ -409,7 +409,9 @@ export function GitAccordion({ isOpen }: GitAccordionProps) {
                 newBranchDialog.open();
               }}
               className="p-0.5 rounded text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-              title="New branch"
+              aria-label="New branch"
+              data-tooltip-id="app-tooltip"
+              data-tooltip-content="New branch"
             >
               <Plus className="w-3 h-3" />
             </button>
@@ -477,7 +479,9 @@ export function GitAccordion({ isOpen }: GitAccordionProps) {
             <button
               onClick={() => setShowAddRemote(!showAddRemote)}
               className="p-0.5 rounded text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-              title="Add remote"
+              aria-label="Add remote"
+              data-tooltip-id="app-tooltip"
+              data-tooltip-content="Add remote"
             >
               <Plus className="w-3 h-3" />
             </button>

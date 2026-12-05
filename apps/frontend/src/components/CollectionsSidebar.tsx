@@ -232,7 +232,9 @@ export function CollectionsSidebar() {
             onClick={handleActionsMenuOpen}
             variant="icon"
             size="sm"
-            title="More actions"
+            aria-label="More actions"
+            data-tooltip-id="app-tooltip"
+            data-tooltip-content="More actions"
           >
             <Ellipsis className="w-4 h-4" />
           </Button>
@@ -242,7 +244,8 @@ export function CollectionsSidebar() {
             onClick={newCollectionDialog.open}
             variant="secondary"
             size="sm"
-            title="New Collection"
+            data-tooltip-id="app-tooltip"
+            data-tooltip-content="New Collection"
             className="min-w-0 px-1!"
           >
             <FolderPlus className="w-4 h-4 shrink-0" />
@@ -252,7 +255,8 @@ export function CollectionsSidebar() {
             onClick={handleViewDocs}
             variant="secondary"
             size="sm"
-            title="Workspace Documentation"
+            data-tooltip-id="app-tooltip"
+            data-tooltip-content="Workspace Documentation"
             disabled={collections.length === 0}
             className="min-w-0 px-1!"
           >
@@ -263,7 +267,8 @@ export function CollectionsSidebar() {
             onClick={() => setRunnerOpen(true)}
             variant="secondary"
             size="sm"
-            title="Run All Collections"
+            data-tooltip-id="app-tooltip"
+            data-tooltip-content="Run All Collections"
             disabled={collections.length === 0}
             className="min-w-0 px-1!"
           >
@@ -496,7 +501,8 @@ export function CollectionsSidebar() {
           <button
             className="h-1 bg-gray-200 dark:bg-gray-700 hover:bg-orange-500 cursor-ns-resize! transition-colors shrink-0"
             onMouseDown={handleGitPanelResizeStart}
-            title="Drag to resize"
+            data-tooltip-id="app-tooltip"
+            data-tooltip-content="Drag to resize"
             tabIndex={-1}
           />
           <GitStatusBar onTogglePanel={toggleGitPanel} />
@@ -510,7 +516,8 @@ export function CollectionsSidebar() {
       <button
         className="absolute top-0 right-0 w-1 h-full bg-gray-200 dark:bg-gray-700 hover:bg-orange-500 cursor-ew-resize! transition-colors"
         onMouseDown={handleResizeStart}
-        title="Drag to resize"
+        data-tooltip-id="app-tooltip"
+        data-tooltip-content="Drag to resize"
         tabIndex={-1}
       />
     </div>

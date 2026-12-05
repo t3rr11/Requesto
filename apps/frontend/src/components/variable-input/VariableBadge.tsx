@@ -14,7 +14,8 @@ export function VariableBadge({ variableCount, hasUndefinedVariables }: Readonly
             ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400'
             : 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400'
         }`}
-        title={
+        data-tooltip-id="app-tooltip"
+        data-tooltip-content={
           hasUndefinedVariables
             ? 'Some variables are not defined'
             : `Using ${variableCount} variable(s)`

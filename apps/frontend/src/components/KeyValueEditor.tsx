@@ -186,7 +186,9 @@ export function KeyValueEditor({
                     variant="icon"
                     size="sm"
                     disabled={disabled}
-                    title="Delete row"
+                    aria-label="Delete row"
+                    data-tooltip-id="app-tooltip"
+                    data-tooltip-content="Delete row"
                     className="text-gray-400 dark:text-gray-500 hover:text-red-600 dark:hover:text-red-400"
                   >
                     <Trash2 className="w-4 h-4" />

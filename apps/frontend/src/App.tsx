@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { HashRouter, Routes, Route } from 'react-router';
+import { Tooltip as ReactTooltip } from 'react-tooltip';
 import { useCollectionsStore } from './store/collections/store';
 import { useEnvironmentStore } from './store/environments/store';
 import { useWorkspaceStore } from './store/workspace/store';
@@ -93,6 +94,8 @@ function App() {
         </div>
         <UpdateDialog isOpen={updateDialogOpen} onClose={() => setDialogOpen(false)} />
         <ToastContainer />
+        {/* Global tooltip for elements using data-tooltip-id="app-tooltip" */}
+        <ReactTooltip id="app-tooltip" place="bottom" className="app-tooltip" delayShow={300} />
       </div>
     </HashRouter>
   );

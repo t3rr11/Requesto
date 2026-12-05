@@ -1,6 +1,18 @@
 @import 'tailwindcss';
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* react-tooltip overrides: fully opaque and above dialogs/tab bars (z-50) */
+:root {
+  --rt-opacity: 1;
+}
+.app-tooltip.app-tooltip {
+  z-index: 9999;
+  font-size: 13px;
+}
+.app-tooltip.app-tooltip > * {
+  padding: 5px 10px;
+}
+
 /* Only show focus rings for keyboard navigation, not mouse clicks */
 *:focus:not(:focus-visible) {
   outline: none !important;

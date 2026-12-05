@@ -87,7 +87,9 @@ export function WorkspaceSwitcher({
             ? 'text-white/90 dark:text-gray-300 hover:bg-white/15 dark:hover:bg-gray-700'
             : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
         }`}
-        title={activeWorkspace?.name || 'Select workspace'}
+        aria-label={activeWorkspace?.name || 'Select workspace'}
+        data-tooltip-id="app-tooltip"
+        data-tooltip-content={activeWorkspace?.name || 'Select workspace'}
       >
         <span className="truncate">{activeWorkspace?.name || 'No workspace'}</span>
         <ChevronDown className="w-3.5 h-3.5 shrink-0" />
@@ -141,7 +143,7 @@ export function WorkspaceSwitcher({
                     )}
                     <span className="truncate">{workspace.name}</span>
                     {workspace.isGitRepo && (
-                      <span title="Git repository">
+                      <span data-tooltip-id="app-tooltip" data-tooltip-content="Git repository">
                         <GitBranch className="w-3 h-3 text-gray-400 dark:text-gray-500 shrink-0" />
                       </span>
                     )}
@@ -149,7 +151,9 @@ export function WorkspaceSwitcher({
                   <button
                     onClick={e => handleStartRename(e, workspace.id, workspace.name)}
                     className="p-1 mr-2 rounded opacity-0 group-hover:opacity-100 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 transition-all"
-                    title="Rename"
+                    aria-label="Rename"
+                    data-tooltip-id="app-tooltip"
+                    data-tooltip-content="Rename"
                   >
                     <Pencil className="w-3 h-3" />
                   </button>

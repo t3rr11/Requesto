@@ -165,7 +165,8 @@ export function RunnerVariablesRail({
       <button
         className="absolute left-0 top-0 h-full w-1 bg-gray-200 dark:bg-gray-700 hover:bg-orange-500 cursor-ew-resize! transition-colors"
         onMouseDown={handleResizeStart}
-        title="Drag to resize"
+        data-tooltip-id="app-tooltip"
+        data-tooltip-content="Drag to resize"
         tabIndex={-1}
       />
       <div className="flex items-center gap-2 pl-3 pr-1.5 py-1.5 border-b border-gray-100 dark:border-gray-800 shrink-0">

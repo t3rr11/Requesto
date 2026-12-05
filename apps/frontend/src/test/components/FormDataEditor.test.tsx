@@ -73,7 +73,7 @@ describe('FormDataEditor', () => {
     const user = userEvent.setup();
     const { onItemsChange } = setup();
 
-    await user.click(screen.getByTitle('Delete row'));
+    await user.click(screen.getByRole('button', { name: 'Delete row' }));
     expect(onItemsChange).toHaveBeenCalledWith([expect.objectContaining({ key: '', value: '', enabled: true })]);
   });
 

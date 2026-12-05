@@ -52,7 +52,9 @@ function MockEndpointItem({ endpoint, isActive, onSelect, onContextMenu, onDelet
         onPointerDown={e => e.stopPropagation()}
         tabIndex={-1}
         className="opacity-0 group-hover:opacity-100 p-1 hover:bg-gray-200 dark:hover:bg-gray-700 rounded transition-opacity shrink-0"
-        title="Delete Endpoint"
+        aria-label="Delete Endpoint"
+        data-tooltip-id="app-tooltip"
+        data-tooltip-content="Delete Endpoint"
         data-testid={`mock-endpoint-delete-${endpoint.id}`}
       >
         <Trash2 className="w-3 h-3 text-gray-400 dark:text-gray-500" />
@@ -183,7 +185,7 @@ export function MockEndpointsSidebar() {
       <div className="px-4 pb-4 pt-2 border-b border-gray-200 dark:border-gray-700">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">Endpoints</h2>
-          <Button onClick={() => setIsNewDialogOpen(true)} variant="icon" size="md" title="New Endpoint">
+          <Button onClick={() => setIsNewDialogOpen(true)} variant="icon" size="md" aria-label="New Endpoint" data-tooltip-id="app-tooltip" data-tooltip-content="New Endpoint">
             <Plus className="w-5 h-5" />
           </Button>
         </div>

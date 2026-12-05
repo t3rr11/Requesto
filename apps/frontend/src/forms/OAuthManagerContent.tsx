@@ -198,7 +198,7 @@ export function OAuthManagerContent({ active }: OAuthManagerContentProps) {
             <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
               Configurations
             </p>
-            <Button variant="icon" size="sm" title="New Config" onClick={handleAddConfig}>
+            <Button variant="icon" size="sm" aria-label="New Config" data-tooltip-id="app-tooltip" data-tooltip-content="New Config" onClick={handleAddConfig}>
               <Plus className="w-4 h-4" />
             </Button>
           </div>

@@ -108,7 +108,8 @@ export function FormDataEditor({
                       {item.fileName ? (
                         <span
                           className="flex-1 min-w-0 truncate text-sm text-gray-700 dark:text-gray-300"
-                          title={item.fileName}
+                          data-tooltip-id="app-tooltip"
+                          data-tooltip-content={item.fileName}
                         >
                           {item.fileName}
                           {estimateDataUrlSize(item.fileContent) !== null && (
@@ -150,7 +151,9 @@ export function FormDataEditor({
                     variant="icon"
                     size="sm"
                     disabled={disabled}
-                    title="Delete row"
+                    aria-label="Delete row"
+                    data-tooltip-id="app-tooltip"
+                    data-tooltip-content="Delete row"
                     className="text-gray-400 dark:text-gray-500 hover:text-red-600 dark:hover:text-red-400"
                   >
                     <Trash2 className="w-4 h-4" />

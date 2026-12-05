@@ -324,7 +324,7 @@ describe('CollectionRunnerDialog (multi-collection)', () => {
       expect(document.querySelector('.runner-variable-flash')).not.toBeNull();
       expect(screen.getByText('1 changed')).toBeInTheDocument();
       await userEvent.hover(screen.getByText('scripted'));
-      expect(screen.getByText(/set by GET Nested Request/)).toBeInTheDocument();
+      await waitFor(() => expect(screen.getByText(/set by GET Nested Request/)).toBeInTheDocument());
 
       await userEvent.click(screen.getByRole('button', { name: /stop/i }));
       await waitFor(() => expect(mocks.updateCollectionCurrentValues).toHaveBeenCalledWith('col-1', { host: 'scripted' }));
@@ -333,7 +333,7 @@ describe('CollectionRunnerDialog (multi-collection)', () => {
       await userEvent.click(screen.getByRole('button', { name: /reset/i }));
       await waitFor(() => expect(screen.getByText('base')).toBeInTheDocument());
       await userEvent.hover(screen.getByText('base'));
-      expect(screen.queryByText(/set by/)).not.toBeInTheDocument();
+      await waitFor(() => expect(screen.queryByText(/set by/)).not.toBeInTheDocument());
     });
 
     it('keeps each request\'s script changes in its Variables tab, in order', async () => {

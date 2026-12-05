@@ -27,9 +27,10 @@ export function CopyUrlButton({ url }: Readonly<CopyUrlButtonProps>) {
       onClick={handleCopy}
       variant="icon"
       size="sm"
-      title="Copy endpoint URL"
       disabled={!url}
       aria-label="Copy endpoint URL"
+      data-tooltip-id="app-tooltip"
+      data-tooltip-content="Copy endpoint URL"
       className="mr-1 shrink-0"
     >
       {copied ? <Check className="w-3.5 h-3.5 text-green-500" /> : <Copy className="w-3.5 h-3.5" />}
