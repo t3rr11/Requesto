@@ -9,7 +9,7 @@
   z-index: 9999;
   font-size: 13px;
 }
-.app-tooltip.app-tooltip > * {
+.app-tooltip.app-tooltip > .react-tooltip-content-wrapper {
   padding: 5px 10px;
 }
 
