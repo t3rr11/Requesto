@@ -1,29 +1,30 @@
 ﻿---
 title: Security
-description: How Requesto handles your data - local-only storage, no telemetry, no outbound requests, Electron security hardening, and vulnerability reporting.
+description: How Requesto handles your data, with local-only JSON storage, no telemetry, no outbound requests beyond the APIs you test, and how to report a vulnerability.
 ---
 
 # Security
 
-How Requesto handles your data and what to be aware of when deploying it.
 
-## What Requesto Does
+How Requesto handles your data and what to be aware of when deploying it. There is nothing to sell here, no paid tiers, no accounts, no affiliate links, which is part of why the surface area is this small.
 
-- Runs entirely on your machine - the web client and API server are bundled together and talk to each other locally
-- Stores all data locally in JSON files - no cloud, no external database
+## What Requesto does
+
+- Runs entirely on your machine. The web client and API server are bundled together and talk to each other locally
+- Stores all data locally in JSON files, with no cloud and no external database
 - Makes no outbound network requests except to the API endpoints you explicitly test
 - Sends no telemetry or analytics
-- Is fully open source (MIT) - you can audit the code
+- Is fully open source under the MIT licence, so you can audit the code
 
-## Website Analytics
+## Website analytics
 
 This documentation site (requesto.com.au) is separate from the Requesto app you run. To understand how the docs are used, the website collects anonymous, sampled usage data (page views, performance, JavaScript errors) via [OpenObserve](https://openobserve.ai) RUM.
 
 The Requesto application itself still sends no telemetry or analytics and will never collect telemetry or analytics.
 
-## Data Storage
+## Data storage
 
-All data lives in plain JSON files on disk, organized by workspace. Each workspace keeps its data inside a `.requesto/` folder:
+All data lives in plain JSON files on disk, organised by workspace. Each workspace keeps its data inside a `.requesto/` folder:
 
 ```
 data/
@@ -54,7 +55,7 @@ Older layouts (data files at the workspace root, local files directly inside `.r
 - **Desktop (Linux)**: `~/.config/requesto-electron/data`
 - **Docker**: `/app/data` (mount a volume for persistence)
 
-### What's stored in plaintext
+### What is stored in plaintext
 
 - Environment variable values (API keys, tokens, etc.) and their current values
 - Collection variable values and their current values
@@ -65,29 +66,31 @@ Older layouts (data files at the workspace root, local files directly inside `.r
 
 There is no built-in encryption at rest. If your data directory contains sensitive credentials, use OS-level or volume-level encryption to protect it.
 
-### What's kept separate
+If you need encrypted secret storage or OS keychain integration out of the box, another tool is the honest answer. If that is a hard requirement, open a GitHub issue and say so, that is how the roadmap gets written.
+
+### What is kept separate
 
 - OAuth **client secrets** are stored in `.requesto/local/oauth-secrets.json`, which is excluded from git via the auto-generated `.requesto/.gitignore`. They are never sent to the frontend.
-- OAuth **access and refresh tokens** are persisted server-side in `.requesto/local/oauth-tokens.json` (also excluded from git). The frontend only receives a non-secret token status (such as expiry and a preview) - tokens themselves never reach the browser.
+- OAuth **access and refresh tokens** are persisted server-side in `.requesto/local/oauth-tokens.json` (also excluded from git). The frontend only receives a non-secret token status (expiry and a preview). The tokens themselves never reach the browser.
 - Request **history** is stored in `.requesto/local/history.json` so it stays local and is not committed to version control.
 - Environment **current values** (the values written at runtime, e.g. by pre-request scripts) live in `.requesto/local/environments.local.json`, separate from the initial values committed in `.requesto/environments/`. Collection variable **current values** work the same way and live in `.requesto/local/collections.local.json`, separate from the initial values committed with the collection.
 - Your **active environment** selection is stored locally in `.requesto/local/active-environment.json` and is not committed. A fresh clone defaults to the first environment in the workspace order. You can make an environment the workspace default by moving it to the top.
 
 Everything in `.requesto/local/` is gitignored automatically; the rest of `.requesto/` (collections, environments, OAuth configs) is what gets committed when you use Requesto's git features.
 
-## Electron Security
+## Electron security
 
 The desktop app uses Electron with these settings:
 
-- **Context isolation** enabled - renderer can't access Node.js APIs
-- **Node integration** disabled - web content is sandboxed
+- **Context isolation** enabled, so the renderer cannot access Node.js APIs
+- **Node integration** disabled, which sandboxes web content
 - **Web security** enabled
 - **Preload script** uses `contextBridge` for controlled IPC
 - **External links** open in the default browser, not in the app window
 
 ## Network
 
-- The desktop app makes no inbound connections - its backend binds to `localhost` only
+- The desktop app makes no inbound connections. Its backend binds to `localhost` only
 - Docker deployments expose only the configured port (default 4747)
 - The only outbound connections are:
   - The API endpoints you send requests to
@@ -97,7 +100,7 @@ The desktop app uses Electron with these settings:
 
 ## Authentication
 
-Requesto itself has **no built-in user authentication**. Anyone who can reach the web UI can use it.
+Requesto itself has no built-in user authentication. Anyone who can reach the web UI can use it.
 
 For shared deployments, put it behind a reverse proxy with auth:
 
@@ -117,14 +120,14 @@ server {
 
 Or deploy on an internal network / behind a VPN.
 
-## Atomic Writes
+## Atomic writes
 
 All file writes use a temp-file + rename pattern to prevent corruption if the process crashes mid-write.
 
-## Dependency Auditing
+## Dependency auditing
 
-Run `npm audit` to check for known vulnerabilities in dependencies.
+If you build Requesto from source, run `npm audit` to check dependencies for known vulnerabilities.
 
-## Vulnerability Reporting
+## Vulnerability reporting
 
 See [SECURITY.md](https://github.com/t3rr11/Requesto/blob/main/SECURITY.md) on GitHub for the vulnerability disclosure policy.

@@ -15,6 +15,18 @@ try {
 
 const SITE_URL = 'https://requesto.com.au';
 
+// Landing page for each documentation section. Used in the nav dropdown.
+const SECTIONS = [
+  { text: 'Introduction', link: '/guide/introduction' },
+  { text: 'Guides', link: '/guide/api-testing-basics' },
+  { text: 'Features', link: '/features/' },
+  { text: 'Deployment', link: '/deployment/docker' },
+  { text: 'CLI & CI', link: '/cli/' },
+  { text: 'Mock Server', link: '/mock-server/' },
+  { text: 'Security', link: '/security' },
+  { text: 'Alternatives', link: '/alternative/' },
+];
+
 export default defineConfig({
   title: 'Requesto',
   description: 'A lightweight, self-hosted API client. No accounts, no cloud, no telemetry. Run it locally or self-host with Docker.',
@@ -105,7 +117,10 @@ export default defineConfig({
 
     nav: [
       { text: 'Home', link: '/' },
-      { text: 'Documentation', link: '/guide/introduction' },
+      {
+        text: 'Documentation',
+        items: SECTIONS,
+      },
       { text: 'Search', link: '/search' },
       { text: 'Download', link: '/guide/download' },
       {
@@ -117,14 +132,47 @@ export default defineConfig({
     sidebar: [
       {
         text: 'Introduction',
+        collapsed: true,
         items: [
           { text: 'What is Requesto?', link: '/guide/introduction' },
+          { text: 'Why is Requesto free?', link: '/guide/why-is-requesto-free' },
           { text: 'Download & Install', link: '/guide/download' },
           { text: 'Getting Started', link: '/guide/getting-started' },
         ],
       },
       {
+        text: 'Guides',
+        collapsed: true,
+        items: [
+          { text: 'New to API testing?', link: '/guide/api-testing-basics' },
+          { text: 'Writing effective tests', link: '/guide/writing-effective-tests' },
+          { text: 'Automating tests with the Collection Runner', link: '/guide/automating-with-the-runner' },
+        ],
+      },
+      {
+        text: 'Features',
+        collapsed: true,
+        items: [
+          { text: 'Overview', link: '/features/' },
+          { text: 'GraphQL', link: '/features/graphql' },
+          { text: 'OAuth 2.0', link: '/features/oauth' },
+          { text: 'Environments', link: '/features/environments' },
+          { text: 'Collection Variables', link: '/features/collection-variables' },
+          { text: 'Pre-request Scripts', link: '/features/pre-request-scripts' },
+          { text: 'Tests', link: '/features/tests' },
+          { text: 'Collection Runner', link: '/features/collection-runner' },
+          { text: 'Workspaces', link: '/features/workspaces' },
+          { text: 'Collections & Folders', link: '/features/collections' },
+          { text: 'Request Documentation', link: '/features/documentation' },
+          { text: 'Git Integration', link: '/features/git' },
+          { text: 'OpenAPI Import & Sync', link: '/features/openapi' },
+          { text: 'Console & Logging', link: '/features/console' },
+          { text: 'Settings', link: '/features/settings' },
+        ],
+      },
+      {
         text: 'Deployment',
+        collapsed: true,
         items: [
           { text: 'Docker Deployment', link: '/deployment/docker' },
           { text: 'Desktop App', link: '/deployment/desktop' },
@@ -133,6 +181,7 @@ export default defineConfig({
       },
       {
         text: 'CLI & CI',
+        collapsed: true,
         items: [
           { text: 'CLI Overview', link: '/cli/' },
           { text: 'Quickstart', link: '/cli/quickstart' },
@@ -143,6 +192,7 @@ export default defineConfig({
       },
       {
         text: 'Mock Server',
+        collapsed: true,
         items: [
           { text: 'Mock Server Overview', link: '/mock-server/' },
           { text: 'Creating & Managing Endpoints', link: '/mock-server/endpoints' },
@@ -152,30 +202,13 @@ export default defineConfig({
         ],
       },
       {
-        text: 'Features',
-        items: [
-          { text: 'Workspaces', link: '/features/workspaces' },
-          { text: 'Collections & Folders', link: '/features/collections' },
-          { text: 'Pre-request Scripts', link: '/features/pre-request-scripts' },
-          { text: 'Tests', link: '/features/tests' },
-          { text: 'Request Documentation', link: '/features/documentation' },
-          { text: 'Collection Runner', link: '/features/collection-runner' },
-          { text: 'Environments', link: '/features/environments' },
-          { text: 'Collection Variables', link: '/features/collection-variables' },
-          { text: 'Git Integration', link: '/features/git' },
-          { text: 'OpenAPI Import & Sync', link: '/features/openapi' },
-          { text: 'GraphQL', link: '/features/graphql' },
-          { text: 'OAuth 2.0', link: '/features/oauth' },
-          { text: 'Console & Logging', link: '/features/console' },
-          { text: 'Settings', link: '/features/settings' },
-        ],
-      },
-      {
         text: 'Security',
+        collapsed: true,
         items: [{ text: 'Security', link: '/security' }],
       },
       {
         text: 'Alternatives',
+        collapsed: true,
         items: [
           { text: 'Requesto Alternatives', link: '/alternative/' },
           { text: 'Requesto vs Postman', link: '/alternative/requesto-vs-postman' },
