@@ -27,7 +27,7 @@ A self-hostable API client. No accounts, no cloud, no telemetry.
 
 Download for Windows, macOS, or Linux from the [releases page](https://github.com/t3rr11/Requesto/releases).
 
-- **Windows**: `.exe` installer or portable
+- **Windows**: `.exe` installer
 - **macOS**: `.dmg` (plus `.zip`)
 - **Linux**: `.AppImage`, `.deb`
 

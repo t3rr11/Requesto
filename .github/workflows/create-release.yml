@@ -59,7 +59,10 @@ jobs:
         include:
           - os: windows-latest
             build-cmd: npm run package:win -w requesto-electron
-            artifact-pattern: 'dist/*.exe dist/latest*.yml'
+            # The blockmap is required on the release for electron-updater
+            # differential (delta) updates; without it every update is a
+            # full download. Faster updates!
+            artifact-pattern: 'dist/*.exe dist/*.blockmap dist/latest*.yml'
           - os: macos-latest
             build-cmd: npm run package:mac -w requesto-electron
             artifact-pattern: 'dist/*.dmg dist/*.zip dist/latest*.yml'
@@ -96,9 +99,27 @@ jobs:
 
       - name: Build Electron (${{ matrix.os }})
         shell: bash
+        env:
+          # Windows signing (Azure Artifact Signing).
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
         run: |
           npm run build:electron
           ${{ matrix.build-cmd }}
+
+      - name: Verify Windows signature
+        if: matrix.os == 'windows-latest'
+        shell: pwsh
+        # Fails the release if signing silently didn't happen (expired SPN
+        # secret, lapsed identity validation, etc.)
+        run: |
+          $sig = Get-AuthenticodeSignature (Get-Item "dist\Requesto.Setup.*.exe")
+          $sig | Format-List Subject, Status, StatusMessage, SignerCertificate
+          if ($sig.Status -ne 'Valid') {
+            echo "::error::Installer signature is not Valid (got: $($sig.Status))"
+            exit 1
+          }
 
       - name: Upload artifacts to release
         env:
@@ -110,6 +131,30 @@ jobs:
               gh release upload ${{ inputs.version }} "$file" --clobber
             fi
           done
+
+  checksums:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir release-assets
+          gh release download ${{ inputs.version }} --dir release-assets
+
+      - name: Generate SHA256SUMS.txt
+        working-directory: release-assets
+        run: |
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Upload checksums to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload ${{ inputs.version }} release-assets/SHA256SUMS.txt --clobber
 
   docker:
     needs: create-release
