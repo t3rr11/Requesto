@@ -157,7 +157,7 @@ export function DocsDialog({ isOpen, onClose, initialNodeId }: Readonly<DocsDial
               </>
             ) : (
               documentsCount > 0 && (
-                <Button onClick={handleStartEditing} variant="icon" size="sm" title="Edit documentation">
+                <Button onClick={handleStartEditing} variant="icon" size="sm" aria-label="Edit documentation" data-tooltip-id="app-tooltip" data-tooltip-content="Edit documentation">
                   <Pencil className="w-4 h-4" />
                 </Button>
               )

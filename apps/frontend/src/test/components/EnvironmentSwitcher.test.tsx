@@ -24,7 +24,7 @@ describe('EnvironmentSwitcher', () => {
 
   it('renders switcher with active environment name', () => {
     render(<EnvironmentSwitcher />);
-    expect(screen.getByTitle('Environment: Production')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Environment: Production' })).toBeInTheDocument();
     expect(screen.getByText('Production')).toBeInTheDocument();
   });
 

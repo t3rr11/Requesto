@@ -160,15 +160,15 @@ export function ResponsePanel({ response, loading, error, isDarkMode, testResult
             <span className={`px-2 py-1 rounded font-medium text-xs whitespace-nowrap ${getStatusBadgeColor(response.status)}`}>
               {response.status} {response.statusText}
             </span>
-            <span className="text-gray-600 dark:text-gray-400 whitespace-nowrap" title={`Response time: ${response.duration}ms`}>
+            <span className="text-gray-600 dark:text-gray-400 whitespace-nowrap" data-tooltip-id="app-tooltip" data-tooltip-content={`Response time: ${response.duration}ms`}>
               {response.duration}ms
             </span>
             {isStreaming ? (
-              <span className="text-gray-600 dark:text-gray-400 whitespace-nowrap" title={`Events: ${streamingResponse!.events.length}`}>
+              <span className="text-gray-600 dark:text-gray-400 whitespace-nowrap" data-tooltip-id="app-tooltip" data-tooltip-content={`Events: ${streamingResponse!.events.length}`}>
                 {streamingResponse!.events.length} events
               </span>
             ) : (
-              <span className="text-gray-600 dark:text-gray-400 whitespace-nowrap" title={`Size: ${formatBytes(responseSize)}`}>
+              <span className="text-gray-600 dark:text-gray-400 whitespace-nowrap" data-tooltip-id="app-tooltip" data-tooltip-content={`Size: ${formatBytes(responseSize)}`}>
                 {formatBytes(responseSize)}
               </span>
             )}
@@ -177,7 +177,8 @@ export function ResponsePanel({ response, loading, error, isDarkMode, testResult
                 onClick={() => downloadResponseBody(response as ProxyResponse, requestUrl)}
                 variant="ghost"
                 size="sm"
-                title="Download response body"
+                data-tooltip-id="app-tooltip"
+                data-tooltip-content="Download response body"
               >
                 <Download className="w-4 h-4" />
                 <span>Download</span>

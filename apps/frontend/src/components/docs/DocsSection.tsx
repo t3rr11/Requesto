@@ -39,7 +39,7 @@ export const DocsSection = memo(function DocsSection({
 
   const unsavedDot =
     node.kind === 'request' && staged.has(node.id) && staged.get(node.id) !== node.markdown ? (
-      <span title="Unsaved changes" className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
+      <span data-tooltip-id="app-tooltip" data-tooltip-content="Unsaved changes" className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
     ) : null;
 
   const wrapperClass =

@@ -124,20 +124,21 @@ export function VariableEditor<T extends FieldValues>({
           <div className="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
             {/* Table header */}
             <div className="grid grid-cols-[36px_1fr_1fr_1fr_80px_36px_36px_36px] bg-gray-50 dark:bg-gray-800/60 border-b border-gray-200 dark:border-gray-700 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-              <div className="px-2 py-2 flex items-center justify-center" title="Enabled" />
+              <div className="px-2 py-2 flex items-center justify-center" data-tooltip-id="app-tooltip" data-tooltip-content="Enabled" />
               <div className="px-3 py-2">Name</div>
               <div className="px-3 py-2">Initial Value</div>
               <div className="px-3 py-2 flex items-center gap-1.5">
                 Current Value
                 <span
                   className="normal-case tracking-normal font-normal text-gray-400 dark:text-gray-500"
-                  title="Set by pre-request scripts. Stored locally and never committed to git."
+                  data-tooltip-id="app-tooltip"
+                  data-tooltip-content="Set by pre-request scripts. Stored locally and never committed to git."
                 >
                   (local)
                 </span>
               </div>
               <div className="px-2 py-2">Type</div>
-              <div className="px-1 py-2 flex items-center justify-center" title="Secret" />
+              <div className="px-1 py-2 flex items-center justify-center" data-tooltip-id="app-tooltip" data-tooltip-content="Secret" />
               <div className="px-1 py-2" />
               <div className="px-1 py-2" />
             </div>
@@ -163,7 +164,8 @@ export function VariableEditor<T extends FieldValues>({
                         checked={enabledField.value}
                         onChange={enabledField.onChange}
                         className="w-3.5 h-3.5 text-blue-600 rounded focus:ring-2 focus:ring-blue-500 cursor-pointer"
-                        title={enabledField.value ? 'Enabled' : 'Disabled'}
+                        data-tooltip-id="app-tooltip"
+                        data-tooltip-content={enabledField.value ? 'Enabled' : 'Disabled'}
                       />
                     )}
                   />
@@ -266,7 +268,8 @@ export function VariableEditor<T extends FieldValues>({
                                 ? 'text-amber-600 dark:text-amber-400'
                                 : 'text-gray-900 dark:text-gray-200'
                             }`}
-                            title="Current value (overrides initial value for this session). Stored locally, never committed to git."
+                            data-tooltip-id="app-tooltip"
+                            data-tooltip-content="Current value (overrides initial value for this session). Stored locally, never committed to git."
                           />
                         )}
                       />
@@ -288,7 +291,8 @@ export function VariableEditor<T extends FieldValues>({
                           typeField.onChange(e);
                         }}
                         className="w-full px-1 py-1 text-xs border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-blue-500 cursor-pointer"
-                        title="Variable type — number/boolean variables are sent unquoted in JSON bodies and GraphQL variables"
+                        data-tooltip-id="app-tooltip"
+                        data-tooltip-content="Variable type — number/boolean variables are sent unquoted in JSON bodies and GraphQL variables"
                       >
                         {VARIABLE_TYPES.map(t => (
                           <option key={t.value} value={t.value}>{t.label}</option>
@@ -312,7 +316,9 @@ export function VariableEditor<T extends FieldValues>({
                             ? 'text-purple-600 dark:text-purple-400 bg-purple-100 dark:bg-purple-900/30'
                             : 'text-gray-300 dark:text-gray-600 hover:text-gray-500 dark:hover:text-gray-400'
                         }`}
-                        title={secretField.value ? 'Secret variable' : 'Mark as secret'}
+                        aria-label={secretField.value ? 'Secret variable' : 'Mark as secret'}
+                        data-tooltip-id="app-tooltip"
+                        data-tooltip-content={secretField.value ? 'Secret variable' : 'Mark as secret'}
                       >
                         <EyeOff className="w-3.5 h-3.5" />
                       </button>
@@ -336,7 +342,9 @@ export function VariableEditor<T extends FieldValues>({
                                 type="button"
                                 onClick={() => onResetCurrentValue(keyField.value as string)}
                                 className="p-1 rounded transition-colors text-amber-500 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-900/20"
-                                title="Reset current value back to initial"
+                                aria-label="Reset current value back to initial"
+                                data-tooltip-id="app-tooltip"
+                                data-tooltip-content="Reset current value back to initial"
                               >
                                 <RotateCcw className="w-3.5 h-3.5" />
                               </button>
@@ -358,7 +366,9 @@ export function VariableEditor<T extends FieldValues>({
                         ? 'text-gray-400 dark:text-gray-500 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20'
                         : 'text-transparent'
                     }`}
-                    title="Remove variable"
+                    aria-label="Remove variable"
+                    data-tooltip-id="app-tooltip"
+                    data-tooltip-content="Remove variable"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>

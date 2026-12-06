@@ -43,7 +43,8 @@ export function RequestBreadcrumb({ savedRequestId }: Readonly<RequestBreadcrumb
           <button
             type="button"
             onClick={() => setIsRenameOpen(true)}
-            title="Click to rename"
+            data-tooltip-id="app-tooltip"
+            data-tooltip-content="Click to rename"
             className="group inline-flex items-center gap-1 text-gray-900 dark:text-gray-100 font-medium hover:text-blue-600 dark:hover:text-blue-400 focus:outline-none cursor-pointer"
           >
             <span className="group-hover:underline group-focus:underline truncate">{requestName}</span>

@@ -202,7 +202,7 @@ describe('EnvironmentList', () => {
         onAdd={mockOnAdd}
       />,
     );
-    fireEvent.click(screen.getByTitle('New Environment'));
+    fireEvent.click(screen.getByRole('button', { name: 'New Environment' }));
     expect(mockOnAdd).toHaveBeenCalledOnce();
   });
 });

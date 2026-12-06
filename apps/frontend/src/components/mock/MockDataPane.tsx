@@ -185,7 +185,7 @@ function DatasetPane({
           )}
         </h3>
         <div className="flex items-center gap-1.5">
-          <Button onClick={load} variant="ghost" size="sm" title="Reload the dataset from the server, discarding edits">
+          <Button onClick={load} variant="ghost" size="sm" data-tooltip-id="app-tooltip" data-tooltip-content="Reload the dataset from the server, discarding edits">
             <RefreshCw className="w-4 h-4" />
             Refresh
           </Button>

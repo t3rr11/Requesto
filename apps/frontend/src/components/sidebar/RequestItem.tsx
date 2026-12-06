@@ -93,7 +93,9 @@ export function RequestItem({
           onClick={onDelete}
           onPointerDown={e => e.stopPropagation()}
           className="opacity-0 group-hover:opacity-100 p-1 hover:bg-gray-200 dark:hover:bg-gray-700 rounded transition-opacity shrink-0"
-          title="Delete Request"
+          aria-label="Delete Request"
+          data-tooltip-id="app-tooltip"
+          data-tooltip-content="Delete Request"
         >
           <Trash2 className="w-3 h-3 text-gray-400 dark:text-gray-500" />
         </button>

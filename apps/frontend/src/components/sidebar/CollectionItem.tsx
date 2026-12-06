@@ -168,7 +168,7 @@ export function CollectionItem({
           <Package className="w-4 h-4 text-orange-500 dark:text-orange-400 shrink-0" />
           <span className="text-sm font-semibold text-gray-900 dark:text-gray-100 truncate">{collection.name}</span>
           {!!collection.openApiSpec && (
-            <span title={`Linked to ${collection.openApiSpec.source}`}>
+            <span data-tooltip-id="app-tooltip" data-tooltip-content={`Linked to ${collection.openApiSpec.source}`}>
               <Link2 className="w-3 h-3 text-blue-500 shrink-0" />
             </span>
           )}
@@ -182,7 +182,9 @@ export function CollectionItem({
               onClick={e => { e.stopPropagation(); onCreateFolder(collection.id); }}
               variant="icon"
               size="sm"
-              title="New Folder"
+              aria-label="New Folder"
+              data-tooltip-id="app-tooltip"
+              data-tooltip-content="New Folder"
               className="hover:bg-gray-200 dark:hover:bg-gray-700"
             >
               <FolderPlus className="w-3.5 h-3.5" />
@@ -191,7 +193,9 @@ export function CollectionItem({
               onClick={e => handleDeleteCollection(collection.id, e)}
               variant="icon"
               size="sm"
-              title="Delete Collection"
+              aria-label="Delete Collection"
+              data-tooltip-id="app-tooltip"
+              data-tooltip-content="Delete Collection"
               className="hover:bg-gray-200 dark:hover:bg-gray-700"
             >
               <Trash2 className="w-3.5 h-3.5" />

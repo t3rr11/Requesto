@@ -148,7 +148,8 @@ export function CollectionVariablesDialog({ isOpen, onClose, collection }: Reado
             <div className="flex items-center gap-3 flex-1 min-w-0">
               <h2
                 className="text-xl font-semibold text-gray-900 dark:text-gray-100 truncate"
-                title={collection.name}
+                data-tooltip-id="app-tooltip"
+                data-tooltip-content={collection.name}
               >
                 {collection.name}
               </h2>

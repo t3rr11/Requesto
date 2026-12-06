@@ -155,10 +155,10 @@ export function GraphQLSchemasSettings() {
                   </div>
                 </div>
                 <div className="flex items-center gap-1 shrink-0">
-                  <Button variant="icon" size="sm" title="Edit profile" onClick={() => handleEdit(profile)}>
+                  <Button variant="icon" size="sm" aria-label="Edit profile" data-tooltip-id="app-tooltip" data-tooltip-content="Edit profile" onClick={() => handleEdit(profile)}>
                     <Pencil className="w-4 h-4" />
                   </Button>
-                  <Button variant="icon" size="sm" title="Delete profile" onClick={() => handleDelete(profile)}>
+                  <Button variant="icon" size="sm" aria-label="Delete profile" data-tooltip-id="app-tooltip" data-tooltip-content="Delete profile" onClick={() => handleDelete(profile)}>
                     <Trash2 className="w-4 h-4 text-red-500" />
                   </Button>
                 </div>

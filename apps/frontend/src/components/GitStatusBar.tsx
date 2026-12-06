@@ -71,7 +71,8 @@ export function GitStatusBar({ onTogglePanel }: GitStatusBarProps) {
       <button
         onClick={onTogglePanel}
         className="flex-1 flex items-center gap-2 px-4 py-2 text-xs text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors min-w-0"
-        title={tooltipParts.join(' · ')}
+        data-tooltip-id="app-tooltip"
+        data-tooltip-content={tooltipParts.join(' · ')}
       >
         <GitBranch className="w-3.5 h-3.5 shrink-0" />
         <span className="truncate font-medium">{branchLabel}</span>
@@ -108,7 +109,9 @@ export function GitStatusBar({ onTogglePanel }: GitStatusBarProps) {
           onClick={handleRefresh}
           disabled={statusLoading}
           className="p-1 rounded text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors disabled:opacity-50"
-          title="Refresh status"
+          aria-label="Refresh status"
+          data-tooltip-id="app-tooltip"
+          data-tooltip-content="Refresh status"
         >
           <RefreshCw className={`w-3 h-3 ${statusLoading ? 'animate-spin' : ''}`} />
         </button>
@@ -118,7 +121,9 @@ export function GitStatusBar({ onTogglePanel }: GitStatusBarProps) {
               onClick={handlePull}
               disabled={pulling || pushing}
               className="p-1 rounded text-gray-400 dark:text-gray-500 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors disabled:opacity-50"
-              title="Pull"
+              aria-label="Pull"
+              data-tooltip-id="app-tooltip"
+              data-tooltip-content="Pull"
             >
               {pulling ? <Loader2 className="w-3 h-3 animate-spin" /> : <ArrowDown className="w-3 h-3" />}
             </button>
@@ -126,7 +131,9 @@ export function GitStatusBar({ onTogglePanel }: GitStatusBarProps) {
               onClick={handlePush}
               disabled={pushing || pulling}
               className="p-1 rounded text-gray-400 dark:text-gray-500 hover:text-green-600 dark:hover:text-green-400 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors disabled:opacity-50"
-              title="Push"
+              aria-label="Push"
+              data-tooltip-id="app-tooltip"
+              data-tooltip-content="Push"
             >
               {pushing ? <Loader2 className="w-3 h-3 animate-spin" /> : <ArrowUp className="w-3 h-3" />}
             </button>

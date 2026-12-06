@@ -86,7 +86,14 @@ function RunnerVariablesGroup({ title, onEdit, children }: Readonly<{ title: str
           {title}
         </span>
         {onEdit && (
-          <button type="button" onClick={onEdit} aria-label={`Edit variables for ${title}`} className={iconButton}>
+          <button
+            type="button"
+            onClick={onEdit}
+            aria-label={`Edit variables for ${title}`}
+            data-tooltip-id="app-tooltip"
+            data-tooltip-content={`Edit variables for ${title}`}
+            className={iconButton}
+          >
             <Pencil className="w-3.5 h-3.5" />
           </button>
         )}
@@ -139,7 +146,14 @@ export function RunnerVariablesRail({
   if (isCollapsed) {
     return (
       <div className="shrink-0 w-9 flex flex-col items-center gap-2 py-1.5 border-l border-gray-200 dark:border-gray-700">
-        <button type="button" onClick={onToggleCollapsed} aria-label="Show variables panel" className={iconButton}>
+        <button
+          type="button"
+          onClick={onToggleCollapsed}
+          aria-label="Show variables panel"
+          data-tooltip-id="app-tooltip"
+          data-tooltip-content="Show variables panel"
+          className={iconButton}
+        >
           <PanelRightOpen className="w-4 h-4" />
         </button>
         {changeCount > 0 && (
@@ -165,7 +179,8 @@ export function RunnerVariablesRail({
       <button
         className="absolute left-0 top-0 h-full w-1 bg-gray-200 dark:bg-gray-700 hover:bg-orange-500 cursor-ew-resize! transition-colors"
         onMouseDown={handleResizeStart}
-        title="Drag to resize"
+        data-tooltip-id="app-tooltip"
+        data-tooltip-content="Drag to resize"
         tabIndex={-1}
       />
       <div className="flex items-center gap-2 pl-3 pr-1.5 py-1.5 border-b border-gray-100 dark:border-gray-800 shrink-0">
@@ -179,7 +194,14 @@ export function RunnerVariablesRail({
             </span>
           </Tooltip>
         )}
-        <button type="button" onClick={onToggleCollapsed} aria-label="Hide variables panel" className={`${iconButton} ml-auto`}>
+        <button
+          type="button"
+          onClick={onToggleCollapsed}
+          aria-label="Hide variables panel"
+          data-tooltip-id="app-tooltip"
+          data-tooltip-content="Hide variables panel"
+          className={`${iconButton} ml-auto`}
+        >
           <PanelRightClose className="w-4 h-4" />
         </button>
       </div>
