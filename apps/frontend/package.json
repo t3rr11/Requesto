@@ -1,6 +1,6 @@
 {
   "name": "requesto-frontend",
-  "version": "1.19.0",
+  "version": "1.19.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -35,8 +35,8 @@
     "react-icons": "^5.7.0",
     "react-router": "^8.5.5",
     "react-tooltip": "^6.0.15",
-    "requesto-backend": "1.19.0",
-    "requesto-engine": "1.19.0",
+    "requesto-backend": "1.19.1",
+    "requesto-engine": "1.19.1",
     "zod": "^4.6.5",
     "zustand": "^5.1.1"
   },
