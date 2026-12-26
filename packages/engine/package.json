@@ -1,6 +1,6 @@
 {
   "name": "requesto-engine",
-  "version": "1.19.0",
+  "version": "1.19.1",
   "description": "Shared request-run engine for Requesto: collection runner, script sandbox, scratch workspaces",
   "type": "module",
   "main": "dist/index.js",
@@ -36,14 +36,14 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "fastify": "^5.12.8",
+    "fastify": "^5.12.10",
     "graphql": "^17.1.0",
-    "requesto-backend": "1.19.0"
+    "requesto-backend": "1.19.1"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   }
 }
