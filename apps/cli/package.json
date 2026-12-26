@@ -29,12 +29,12 @@
     "commander": "^15.1.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "esbuild": "^0.28.2",
     "requesto-backend": "1.19.0",
     "requesto-engine": "1.19.0",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },
   "publishConfig": {

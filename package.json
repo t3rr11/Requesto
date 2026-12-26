@@ -50,9 +50,9 @@
     "bump": "node scripts/bump-versions.mjs"
   },
   "devDependencies": {
-    "concurrently": "^10.0.7",
+    "concurrently": "^10.1.0",
     "graphql": "^17.1.0",
-    "rimraf": "^6.1.4"
+    "rimraf": "^6.1.6"
   },
   "allowScripts": {
     "electron-winstaller@5.4.0": true,
